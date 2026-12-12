@@ -1,0 +1,1 @@
+{"cx":"axc-cx/1","property":"arith.agree:spec~M06","input":{"id":1223,"op":"mul","a":"-1","b":"-9223372036854775808","s":"B"},"left":{"impl":"spec","err":"overflow"},"right":{"impl":"M06","ok":"-9223372036854775808"},"replay":"printf '%s\\n' '{\"id\":1223,\"op\":\"mul\",\"a\":\"-1\",\"b\":\"-9223372036854775808\",\"s\":\"B\"}' | tcore eval -engine M06"}

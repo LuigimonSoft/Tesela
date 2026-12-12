@@ -1,0 +1,4 @@
+{"patch":"axc-patch/1","id":"P-A","base":"sha256:11aa","author":"agent:implementer-1",
+ "ops":[{"op":"replace_node","node":"lineage:L-0042","with":"axs:sha256:7f01"}],
+ "preconditions":[{"kind":"node_hash","node":"lineage:L-0042","hash":"axs:sha256:3c9d"},{"kind":"evidence_current","node":"lineage:L-0042","hash":"arith.agree:spec~machine"}],
+ "reads":["lineage:L-0007"],"writes":["lineage:L-0042"],"contracts_affected":["contract:C-018"]}

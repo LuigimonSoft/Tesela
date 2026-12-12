@@ -1,0 +1,420 @@
+{
+  "cases": 31092,
+  "cases_by_stratum": {
+    "B": 1936,
+    "D": 1500,
+    "L": 6000,
+    "N": 6000,
+    "P": 56,
+    "R": 1500,
+    "S": 6000,
+    "U": 6000,
+    "V": 1500,
+    "X": 600
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "desc": "div floors instead of truncating toward zero",
+      "killed": 3267,
+      "by_stratum": {
+        "B": 164,
+        "D": 307,
+        "L": 723,
+        "N": 769,
+        "S": 545,
+        "U": 743,
+        "X": 16
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M01",
+        "input": {
+          "id": 1522,
+          "op": "div",
+          "a": "-9223372036854775808",
+          "b": "2147483647",
+          "s": "B"
+        },
+        "left": {
+          "impl": "spec",
+          "ok": "-4294967298"
+        },
+        "right": {
+          "impl": "M01",
+          "ok": "-4294967299"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M02",
+      "desc": "MIN / -1 wraps to MIN instead of overflow",
+      "killed": 3,
+      "by_stratum": {
+        "B": 1,
+        "D": 2
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M02",
+        "input": {
+          "id": 1518,
+          "op": "div",
+          "a": "-9223372036854775808",
+          "b": "-1",
+          "s": "B"
+        },
+        "left": {
+          "impl": "spec",
+          "err": "overflow"
+        },
+        "right": {
+          "impl": "M02",
+          "ok": "-9223372036854775808"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M03",
+      "desc": "division by zero reported as overflow",
+      "killed": 301,
+      "by_stratum": {
+        "B": 22,
+        "D": 210,
+        "L": 16,
+        "S": 52,
+        "X": 1
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M03",
+        "input": {
+          "id": 1519,
+          "op": "div",
+          "a": "-9223372036854775808",
+          "b": "0",
+          "s": "B"
+        },
+        "left": {
+          "impl": "spec",
+          "err": "div_zero"
+        },
+        "right": {
+          "impl": "M03",
+          "err": "overflow"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M04",
+      "desc": "add misses negative overflow",
+      "killed": 472,
+      "by_stratum": {
+        "B": 34,
+        "N": 257,
+        "U": 177,
+        "X": 4
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M04",
+        "input": {
+          "id": 57,
+          "op": "add",
+          "a": "-9223372036854775808",
+          "b": "-9223372036854775808",
+          "s": "B"
+        },
+        "left": {
+          "impl": "spec",
+          "err": "overflow"
+        },
+        "right": {
+          "impl": "M04",
+          "ok": "0"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M05",
+      "desc": "sub implemented as add of wrapping negation",
+      "killed": 23,
+      "by_stratum": {
+        "B": 22,
+        "X": 1
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M05",
+        "input": {
+          "id": 541,
+          "op": "sub",
+          "a": "-9223372036854775808",
+          "b": "-9223372036854775808",
+          "s": "B"
+        },
+        "left": {
+          "impl": "spec",
+          "ok": "0"
+        },
+        "right": {
+          "impl": "M05",
+          "err": "overflow"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M06",
+      "desc": "mul overflow test by division (misses -1 * MIN)",
+      "killed": 1,
+      "by_stratum": {
+        "B": 1
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M06",
+        "input": {
+          "id": 1223,
+          "op": "mul",
+          "a": "-1",
+          "b": "-9223372036854775808",
+          "s": "B"
+        },
+        "left": {
+          "impl": "spec",
+          "err": "overflow"
+        },
+        "right": {
+          "impl": "M06",
+          "ok": "-9223372036854775808"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M07",
+      "desc": "mul accepts magnitude 2^63 for positive result",
+      "killed": 287,
+      "by_stratum": {
+        "B": 28,
+        "L": 12,
+        "N": 247
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M07",
+        "input": {
+          "id": 1034,
+          "op": "mul",
+          "a": "-9223372036854775808",
+          "b": "-1",
+          "s": "B"
+        },
+        "left": {
+          "impl": "spec",
+          "err": "overflow"
+        },
+        "right": {
+          "impl": "M07",
+          "ok": "-9223372036854775808"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M08",
+      "desc": "mul overflow test through float64 (imprecise near 2^63)",
+      "killed": 233,
+      "by_stratum": {
+        "B": 8,
+        "N": 225
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M08",
+        "input": {
+          "id": 1056,
+          "op": "mul",
+          "a": "-9223372036854775807",
+          "b": "-1",
+          "s": "B"
+        },
+        "left": {
+          "impl": "spec",
+          "ok": "9223372036854775807"
+        },
+        "right": {
+          "impl": "M08",
+          "err": "overflow"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M09",
+      "desc": "literal parser delegated to strconv.ParseInt (accepts '+', '-0', leading zeros)",
+      "killed": 88,
+      "by_stratum": {
+        "P": 8,
+        "R": 10,
+        "V": 16,
+        "X": 54
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M09",
+        "input": {
+          "id": 4,
+          "op": "parse",
+          "a": "-0",
+          "s": "P"
+        },
+        "left": {
+          "impl": "spec",
+          "err": "bad_literal"
+        },
+        "right": {
+          "impl": "M09",
+          "ok": "0"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M10",
+      "desc": "literal parser wraps silently on out-of-range",
+      "killed": 240,
+      "by_stratum": {
+        "P": 10,
+        "V": 140,
+        "X": 90
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M10",
+        "input": {
+          "id": 40,
+          "op": "parse",
+          "a": "9223372036854775808",
+          "s": "P"
+        },
+        "left": {
+          "impl": "spec",
+          "err": "out_of_range"
+        },
+        "right": {
+          "impl": "M10",
+          "ok": "-9223372036854775808"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M11",
+      "desc": "negative literal limit off by one (rejects MIN literal)",
+      "killed": 431,
+      "by_stratum": {
+        "B": 172,
+        "D": 239,
+        "N": 11,
+        "P": 1,
+        "X": 8
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M11",
+        "input": {
+          "id": 44,
+          "op": "parse",
+          "a": "-9223372036854775808",
+          "s": "P"
+        },
+        "left": {
+          "impl": "spec",
+          "ok": "-9223372036854775808"
+        },
+        "right": {
+          "impl": "M11",
+          "err": "out_of_range"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M12",
+      "desc": "operand b parsed before operand a (error priority)",
+      "killed": 32,
+      "by_stratum": {
+        "X": 32
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M12",
+        "input": {
+          "id": 27493,
+          "op": "add",
+          "a": "01",
+          "b": "9223372036854775808",
+          "s": "X"
+        },
+        "left": {
+          "impl": "spec",
+          "err": "bad_literal"
+        },
+        "right": {
+          "impl": "M12",
+          "err": "out_of_range"
+        },
+        "replay": ""
+      }
+    },
+    {
+      "id": "M13",
+      "desc": "0 / 0 returns 0 instead of div_zero",
+      "killed": 8,
+      "by_stratum": {
+        "B": 1,
+        "D": 5,
+        "S": 2
+      },
+      "survived": false,
+      "first_counterexample": {
+        "cx": "axc-cx/1",
+        "property": "arith.agree:spec~M13",
+        "input": {
+          "id": 1739,
+          "op": "div",
+          "a": "0",
+          "b": "0",
+          "s": "B"
+        },
+        "left": {
+          "impl": "spec",
+          "err": "div_zero"
+        },
+        "right": {
+          "impl": "M13",
+          "ok": "0"
+        },
+        "replay": ""
+      }
+    }
+  ]
+}

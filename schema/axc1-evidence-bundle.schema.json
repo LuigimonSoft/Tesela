@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "axc/1/evidence-bundle",
+  "title": "axc/1 evidence bundle",
+  "type": "object",
+  "required": ["enc","hash_alg","kind","id","subject","toolchain","execution_env","inputs","deps","assumptions","evidence","pending_obligations","approval"],
+  "additionalProperties": false,
+  "properties": {
+    "enc": {"const": "axc/1"},
+    "hash_alg": {"enum": ["sha256"]},
+    "kind": {"const": "evidence-bundle"},
+    "id": {"$ref": "#/$defs/hash"},
+    "subject": {
+      "type": "object",
+      "required": ["kind","semantics","lineage"],
+      "properties": {
+        "kind": {"enum": ["axs","host-impl"]},
+        "axs": {"$ref": "#/$defs/hash"}, "axir": {"$ref": "#/$defs/hash"}, "artifact": {"$ref": "#/$defs/hash"},
+        "source_manifest": {"$ref": "#/$defs/hash"},
+        "impl_id": {"type": "string"}, "language": {"type": "string"},
+        "semantics": {"type": "string"}, "lineage": {"type": ["string","null"]}
+      }
+    },
+    "toolchain": {"type": "object", "required": ["compiler","verifier"], "properties": {"compiler": {"type":"string"}, "verifier": {"type":"string"}, "backend": {"type":"string"}}},
+    "execution_env": {
+      "type": "object",
+      "required": ["kind","kind_attested","host_cpu","os","dit"],
+      "properties": {
+        "kind": {"enum": ["native","virtualized","emulated","not_executed","unknown"]},
+        "kind_attested": {"type": "boolean"},
+        "host_cpu": {"type":"string"}, "os": {"type":"string"}, "goos": {"type":"string"}, "goarch": {"type":"string"},
+        "hypervisor": {"type": ["string","null"]},
+        "dit": {"enum": ["enabled_verified","disabled_verified","unsupported","unknown","not_applicable"]}
+      }
+    },
+    "generator": {"type": "object", "required": ["name","seed","source"], "properties": {"name":{"type":"string"}, "seed":{"type":"string","pattern":"^[0-9]+$"}, "n_per_stratum":{"type":"integer"}, "source":{"$ref":"#/$defs/hash"}}},
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["role","path","hash"], "properties": {"role":{"type":"string"}, "path":{"type":"string"}, "hash":{"$ref":"#/$defs/hash"}, "count":{"type":"integer"}}}},
+    "deps": {"type": "array", "items": {"type": "object", "required": ["id","contract"], "properties": {"id":{"$ref":"#/$defs/hash"}, "contract":{"$ref":"#/$defs/hash"}}}},
+    "assumptions": {"type": "array", "items": {"type": "object", "required": ["id","kind","what"]}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "pending_obligations": {"type": "array", "items": {"type": "string"}},
+    "approval": {
+      "type": "object",
+      "required": ["authority","state"],
+      "properties": {"authority": {"type":"string"}, "state": {"enum": ["unsigned","signed"]}, "sig_alg": {"type":"string"}, "sig": {"type":"string"}, "key_id": {"type":"string"}}
+    }
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^(sha256:[0-9a-f]{64}|axs:sha256:[0-9a-f]+|axir:sha256:[0-9a-f]+|axn:sha256:[0-9a-f]+)$"},
+    "evidence": {
+      "type": "object",
+      "required": ["id","property","level","result","method"],
+      "not": {"required": ["valid"]},
+      "properties": {
+        "id": {"type":"string"}, "property": {"type":"string"},
+        "level": {"enum": ["axs","axir","artifact","host-impl"]},
+        "result": {"enum": ["proved","checked","refuted","unknown","assumed","n/a"]},
+        "method": {"type":"string"}, "scope": {"type":"string"}, "claim": {"type":"object"},
+        "left": {"type":"string"}, "right": {"type":"string"},
+        "counterexample": {"$ref": "#/$defs/counterexample"}
+      }
+    },
+    "counterexample": {
+      "type": "object", "required": ["cx","property","input","left","right"],
+      "properties": {"cx": {"const":"axc-cx/1"}, "property":{"type":"string"}, "input":{"type":"object"}, "left":{"type":"object"}, "right":{"type":"object"}, "replay":{"type":"string"}}
+    }
+  }
+}

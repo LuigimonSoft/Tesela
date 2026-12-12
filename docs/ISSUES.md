@@ -1,0 +1,30 @@
+# Incidencias de especificación — Núcleo 0.1 aritmético
+
+Cada punto es un lugar donde la especificación común guardó silencio o admite dos lecturas. **No se ha resuelto
+por consenso**: lo que sigue es la elección usada por `tesela-core01` y por qué. Cada una debe aceptarse, rechazarse
+o enmendarse por la Specification Authority. Si AXIOM eligió otra cosa, esa discrepancia es un resultado, no un error.
+
+| ID | Silencio / ambigüedad | Elección en tesela-core01 | Impacto si AXIOM eligió otra |
+|---|---|---|---|
+| I-001 | Formato de caso y de resultado no definido. | JSONL. Caso `{"id","op","a","b"}`; resultado `{"id","ok":"<dec>"}` o `{"id","err":"<code>"}`. Enteros siempre como cadena decimal. | Los ficheros no son comparables byte a byte hasta alinear el formato. |
+| I-002 | Gramática del literal decimal ("cadenas decimales"). | `0 \| -?[1-9][0-9]*`, solo ASCII. Rechazados: `""`, `+1`, `-0`, `01`, ` 1`, `1\n`, dígitos Unicode (`١٢٣`, `１２３`), `1_000`, `0x10`, `1e3`. | Alto: es la fuente de divergencia más probable. `-0` y ceros a la izquierda son los puntos críticos. |
+| I-003 | Prioridad entre errores. | (1) operación desconocida; (2) literal `a`; (3) literal `b`; (4) aritmética. Dentro de un literal: error gramatical antes que fuera de rango (`9223372036854775808x` → `bad_literal`). | Cambia el código de error de entradas con dos defectos. |
+| I-004 | "Desbordamiento explícito": ¿se distingue el sentido (positivo/negativo)? | Un único código `overflow`. | Si AXIOM usa `overflow_pos`/`overflow_neg`, hay que acordar el vocabulario. |
+| I-005 | División: relación entre `div_zero` y `overflow`. | `b == 0` → `div_zero` (también `0/0` y `MIN/0`). Único desbordamiento posible: `MIN / -1`. | Bajo, pero `0/0` y `MIN/0` deben fijarse explícitamente. |
+| I-006 | Operaciones no listadas pero usadas en ejemplos previos (`math.min`, `math.max`, negación unaria, resto). | Fuera de alcance. Nota: `neg(MIN)` debería ser `overflow`; `rem` plantea el mismo caso `MIN % -1`. | Hay que decidir si entran en 0.1. |
+| I-007 | Orden de evaluación cuando **ambas** subexpresiones fallan, a nivel de expresión (no de operación). | No testable en este nivel. Propongo: gana el primer error en orden izquierda→derecha y no se evalúa lo demás. | Requiere un banco a nivel de expresión cuando exista el evaluador. |
+| I-008 | Comparación entre implementaciones con generadores distintos. | La semilla 42 de AXIOM **no es portable**: su generador no es el mío. Propongo intercambiar **ficheros de casos con su hash**, no semillas. Cada lado evalúa los ficheros de ambos. | Sin esto, "0 divergencias" de cada lado se mide sobre entradas distintas. |
+| I-009 | JSON mal formado, campos ausentes o tipos incorrectos en la entrada. | Un caso sin `b` en operación binaria se trata como literal vacío (`bad_literal`). JSON inválido aborta la herramienta (código 2): es un fallo de protocolo, no un resultado aritmético. | Distinguir "error de protocolo" de "resultado" debería quedar en el RFC del formato de intercambio. |
+| PR-1 | (Propuesta) operación `parse` como utilidad de prueba. | `parse` devuelve el valor canónico o `bad_literal`/`out_of_range`. | Opcional, pero concentra la mayor parte del riesgo (ver I-002). |
+
+## Limitaciones conocidas de esta entrega
+
+1. **Independencia incompleta.** Escribí el motor Go y el oráculo Python, y los dos usan mi lectura de la especificación. Es independencia *metodológica* respecto a AXIOM (no vi su código), no entre dos fuentes ajenas.
+2. **No se ha ejecutado en macOS arm64.** Los resultados de este informe vienen de Linux x86-64 virtualizado. `kind` está declarado por el operador, no atestiguado.
+3. **El banco mide lo que yo imaginé.** Los 13 mutantes son defectos que se me ocurrieron; "0 supervivientes" no significa que el banco sea completo.
+4. **Sin demostración formal.** Todo es evidencia experimental (`checked`); la propiedad de representabilidad está como `unknown`.
+5. **El verificador comparte código con el generador de evidencias** (`cert`), así que no es un verificador independiente.
+6. **Supuesto A1:** el motor `machine` usa la división de Go, definida por su especificación como truncada hacia cero.
+7. **Firmas y dependencias (`deps`) están definidas en el RFC pero no implementadas** en `tcore`.
+8. **El generador no emite `bad_op`.** Ese código solo se cubre en la tabla manual de `core_test.go`, no en el banco diferencial.
+9. **`div` solo tiene 3 casos de desbordamiento** en el corpus (`MIN / -1` es el único posible); cualquier defecto específico de ese caso depende de que el estrato `B` siga incluyendo `MIN` y `-1`.

@@ -1,0 +1,38 @@
+{
+  "cert_id": "sha256:2a3e02c042e2ee2ef515f7eba0b955870a138c6dd18a6adaa53e2ac0666587e9",
+  "cert_id_matches_content": true,
+  "verifier_note": "verifier recomputes claims from referenced files; it shares code with the evidence builder (not an independent verifier)",
+  "items": [
+    {
+      "id": "E1",
+      "property": "arith.agree:spec~machine",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "E2",
+      "property": "arith.agree:spec~oracle_py",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "E3",
+      "property": "bank.kills_all_mutants",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "E4",
+      "property": "arith.representability_proof",
+      "result": "unknown",
+      "state": "current"
+    }
+  ],
+  "all_current": true,
+  "pending_obligations": [
+    "independent cross-check against the AXIOM implementation (exchange of case files, not seeds)",
+    "execution on macOS arm64 (Apple M4) with byte-identical result files",
+    "formal proof of representability checks (SMT) once AXIR exists",
+    "approval by external release authority"
+  ]
+}
