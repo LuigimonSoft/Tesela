@@ -24,7 +24,7 @@ Léase `docs/ISSUES.md` antes de interpretar ningún resultado: contiene las lim
 brew install go                       # python3 viene con las Command Line Tools
 ENVKIND=native ./scripts/run_all.sh   # declara 'native' solo si no usas una VM
 ```
-Genera `results/evidence-arm64-darwin-native.json` (tu certificado, con tu entorno declarado) sin pisar el de Linux. Los cuatro hashes finales de resultados **deben ser** idénticos en cualquier plataforma:
+Genera `results/evidence-arm64-darwin-native.json` (tu certificado, con tu entorno declarado) sin pisar el de Linux. Si el verificador lo da por `obsolete`, el motivo nombra los ficheros fuente que difieren. Los cuatro hashes finales de resultados **deben ser** idénticos en cualquier plataforma:
 
 ```
 839fd58dec44a2aaf1a5dc7be68ab46aa254f65f9c4051b8f023f488bf9a68ce  cases.jsonl

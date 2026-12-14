@@ -1,0 +1,189 @@
+{
+  "approval": {
+    "authority": "none",
+    "state": "unsigned"
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "kind": "host-language",
+      "what": "Go integer division truncates toward zero (language spec); the machine engine relies on it"
+    },
+    {
+      "id": "A2",
+      "kind": "interpretation",
+      "what": "literal grammar, error priority and wire format as in docs/ISSUES.md I-001..I-004 (spec was silent)"
+    }
+  ],
+  "deps": [],
+  "enc": "axc/1",
+  "evidence": [
+    {
+      "claim": {
+        "compared": 31092,
+        "divergences": 0
+      },
+      "id": "E1",
+      "left": "results_spec",
+      "level": "host-impl",
+      "method": "differential",
+      "property": "arith.agree:spec~machine",
+      "result": "checked",
+      "right": "results_machine",
+      "scope": "two independent engines in one codebase (big.Int vs int64+bits); same author"
+    },
+    {
+      "claim": {
+        "compared": 31092,
+        "divergences": 0
+      },
+      "id": "E2",
+      "left": "results_spec",
+      "level": "host-impl",
+      "method": "differential",
+      "property": "arith.agree:spec~oracle_py",
+      "result": "checked",
+      "right": "results_oracle_py",
+      "scope": "cross-language oracle (Python ints); same author, NOT independent of this implementation's design"
+    },
+    {
+      "claim": {
+        "mutants": [
+          {
+            "id": "M01",
+            "killed": 3267
+          },
+          {
+            "id": "M02",
+            "killed": 3
+          },
+          {
+            "id": "M03",
+            "killed": 301
+          },
+          {
+            "id": "M04",
+            "killed": 472
+          },
+          {
+            "id": "M05",
+            "killed": 23
+          },
+          {
+            "id": "M06",
+            "killed": 1
+          },
+          {
+            "id": "M07",
+            "killed": 287
+          },
+          {
+            "id": "M08",
+            "killed": 233
+          },
+          {
+            "id": "M09",
+            "killed": 88
+          },
+          {
+            "id": "M10",
+            "killed": 240
+          },
+          {
+            "id": "M11",
+            "killed": 431
+          },
+          {
+            "id": "M12",
+            "killed": 32
+          },
+          {
+            "id": "M13",
+            "killed": 8
+          }
+        ],
+        "survivors": []
+      },
+      "id": "E3",
+      "inputs_used": [
+        "cases"
+      ],
+      "level": "host-impl",
+      "method": "mutation",
+      "property": "bank.kills_all_mutants",
+      "result": "checked",
+      "scope": "13 hand-written mutants of the machine engine vs the spec engine"
+    },
+    {
+      "id": "E4",
+      "level": "host-impl",
+      "method": "none",
+      "property": "arith.representability_proof",
+      "result": "unknown",
+      "scope": "no formal proof attempted; evidence above is experimental only"
+    }
+  ],
+  "execution_env": {
+    "dit": "not_applicable",
+    "goarch": "arm64",
+    "goos": "darwin",
+    "host_cpu": "Apple M4",
+    "hypervisor": null,
+    "kind": "native",
+    "kind_attested": false,
+    "os": "macOS 27.2.1"
+  },
+  "generator": {
+    "n_per_stratum": 1500,
+    "name": "tcore-strata/1",
+    "seed": "42",
+    "source": "sha256:68e8fc38f887cdccccf55a95f3bdb54c4b96ff325dc23993342c312d4c5c7f23"
+  },
+  "hash_alg": "sha256",
+  "id": "sha256:f12fa55e998c7e876dfe091bd08e10b1b8dde6735875e81632513f135464d09a",
+  "inputs": [
+    {
+      "count": 31092,
+      "hash": "sha256:9344abaea5eb1d03b2e6e545799f0264ee6028cba1cbfc05373752b646e15dff",
+      "path": "results/cases.jsonl",
+      "role": "cases"
+    },
+    {
+      "count": 31092,
+      "hash": "sha256:60aa9b8e120a1ad8e834919da7520ce764dc87fc8faa8c9cf7314138635dd8b2",
+      "path": "results/spec.jsonl",
+      "role": "results_spec"
+    },
+    {
+      "count": 31092,
+      "hash": "sha256:60aa9b8e120a1ad8e834919da7520ce764dc87fc8faa8c9cf7314138635dd8b2",
+      "path": "results/machine.jsonl",
+      "role": "results_machine"
+    },
+    {
+      "count": 31092,
+      "hash": "sha256:60aa9b8e120a1ad8e834919da7520ce764dc87fc8faa8c9cf7314138635dd8b2",
+      "path": "results/oracle.jsonl",
+      "role": "results_oracle_py"
+    }
+  ],
+  "kind": "evidence-bundle",
+  "pending_obligations": [
+    "independent cross-check against the AXIOM implementation (exchange of case files, not seeds)",
+    "execution on macOS arm64 (Apple M4) with byte-identical result files",
+    "formal proof of representability checks (SMT) once AXIR exists",
+    "approval by external release authority"
+  ],
+  "subject": {
+    "impl_id": "tesela-core01",
+    "kind": "host-impl",
+    "language": "go1.27.5",
+    "lineage": null,
+    "semantics": "core-0.1-arith@draft-0",
+    "source_manifest": "sha256:0d22a8b68b8719411ab418b509723927fbaa8c6cb063d09822aba6486780c501"
+  },
+  "toolchain": {
+    "compiler": "go1.27.5 darwin/arm64",
+    "verifier": "tcore@sha256:0a9651dde95fc2b293de5e194f5094590ea863318d123f07d867c3963bfa3f77"
+  }
+}

@@ -13,7 +13,8 @@
   "axiom_linux_on_corpus": "crosscheck/data/axiom_rust_on_killers.jsonl",
   "axiom_m4_on_tesela": "crosscheck/data/m4/axiom-results.jsonl",
   "axiom_m4_on_axiom": "crosscheck/data/m4/axiom-own-results.jsonl",
-  "tesela_m4_on_axiom": "crosscheck/data/m4/tesela-on-axiom.jsonl"
+  "tesela_m4_on_axiom": "crosscheck/data/m4/tesela-on-axiom.jsonl",
+  "tesela_m4_on_tesela": "crosscheck/data/m4/tesela-spec-m4.jsonl"
  },
  "pairs": [
   {
@@ -95,6 +96,24 @@
    "left": "tesela_m4_on_axiom",
    "right": "axiom_m4_on_axiom",
    "scope": "Tesela vs AXIOM, both files declared from the same Apple M4",
+   "provenance": "both files supplied by the operator, declared M4 (NOT attested)"
+  },
+  {
+   "id": "X10",
+   "property": "arith.agree:tesela_linux~tesela_m4@tesela-cases",
+   "cases": "cases_tesela",
+   "left": "tesela_on_tesela",
+   "right": "tesela_m4_on_tesela",
+   "scope": "same Tesela implementation, two declared platforms (linux/amd64 VM vs Apple M4), Tesela cases",
+   "provenance": "left produced by Tesela in Linux; right: file supplied by the operator, declared as produced on Apple M4 with Tesela (NOT attested); engine and binary hash not recorded"
+  },
+  {
+   "id": "X11",
+   "property": "arith.agree:tesela_m4~axiom_m4@tesela-cases",
+   "cases": "cases_tesela",
+   "left": "tesela_m4_on_tesela",
+   "right": "axiom_m4_on_tesela",
+   "scope": "Tesela vs AXIOM, both files declared from the same Apple M4, Tesela cases",
    "provenance": "both files supplied by the operator, declared M4 (NOT attested)"
   }
  ],

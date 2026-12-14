@@ -79,7 +79,7 @@ def canonical(v) -> bytes:
 def H(domain: str, data: bytes) -> str:
     h = hashlib.sha256()
     h.update(b"axc/1\x00" + domain.encode() + b"\x00" + struct.pack(">Q", len(data)) + data)
-    return "sha256:" + h.hexdigest()
+    return "axc1-sha256:" + h.hexdigest()
 
 if __name__ == "__main__":
     try:

@@ -86,9 +86,9 @@ def main():
         except axc1.Reject:
             pass
         vs.append({"id": id_, "title": title, "input_hex": inp.hex(), "result": "reject", "reason_informative": reason})
-    out = {"axc1_vectors": 1,
+    out = {"axc1_vectors": 1, "revision": "1.2",
            "note": "An implementation conforms iff for every vector: result 'ok' => canonical bytes equal canonical_hex and H('cert', bytes) equals hash_cert; result 'reject' => the input is rejected. Reasons are informative only.",
-           "hash_definition": "H(domain,data) = sha256( 'axc/1' 0x00 domain 0x00 u64be(len(data)) data ), rendered 'sha256:<hex>'",
+           "hash_definition": "H(domain,data) = sha256( 'axc/1' 0x00 domain 0x00 u64be(len(data)) data ), rendered 'axc1-sha256:<hex>' (a conventional sha256sum is 'sha256:<hex>' and is a different value)",
            "vectors": vs,
            "hash_vectors": [{"domain": d, "data_hex": b.hex(), "hash": axc1.H(d, b)} for d, b in HASHES]}
     path = os.path.join(os.path.dirname(__file__), "axc1-vectors.json")

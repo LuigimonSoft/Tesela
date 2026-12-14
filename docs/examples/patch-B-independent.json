@@ -1,4 +1,4 @@
-{"patch":"axc-patch/1","id":"P-B","base":"sha256:11aa","author":"agent:implementer-2",
- "ops":[{"op":"replace_node","node":"lineage:L-0100","with":"axs:sha256:aa22"}],
- "preconditions":[{"kind":"node_hash","node":"lineage:L-0100","hash":"axs:sha256:5e11"}],
+{"patch":"axc-patch/1","id":"P-B","base":"axc1-sha256:11aa","author":"agent:implementer-2",
+ "ops":[{"op":"replace_node","node":"lineage:L-0100","with":"axc1-sha256:aa22"}],
+ "preconditions":[{"kind":"node_hash","node":"lineage:L-0100","hash":"axc1-sha256:5e11"}],
  "reads":["lineage:L-0003"],"writes":["lineage:L-0100"],"contracts_affected":["contract:C-031"]}

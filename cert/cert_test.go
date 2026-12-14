@@ -10,6 +10,21 @@ import (
 	"tesela/core01/core"
 )
 
+// pins creates the files every certificate now pins (axc/1 spec text and vectors) in a temp root.
+func pins(root string) {
+	os.MkdirAll(filepath.Join(root, "docs"), 0o755)
+	os.MkdirAll(filepath.Join(root, "spec"), 0o755)
+	os.WriteFile(filepath.Join(root, "docs", "AXC1-SPEC.md"), []byte("spec v1\n"), 0o644)
+	os.WriteFile(filepath.Join(root, "spec", "axc1-vectors.json"), []byte("{}\n"), 0o644)
+}
+
+// reseal recomputes a certificate id after a test edited its body (a forger who fixes the id).
+func reseal(c map[string]any) {
+	delete(c, "id")
+	cb, _ := Canonical(c)
+	c["id"] = Hash("cert", cb)
+}
+
 func writeLines(t *testing.T, path string, e core.Engine, cases []core.Case) {
 	f, _ := os.Create(path)
 	defer f.Close()
@@ -25,6 +40,7 @@ func mini(t *testing.T) (root string, certPath string) {
 	root = t.TempDir()
 	os.MkdirAll(filepath.Join(root, "core"), 0o755)
 	os.MkdirAll(filepath.Join(root, "results"), 0o755)
+	pins(root)
 	os.WriteFile(filepath.Join(root, "core", "gen.go"), []byte("package core\n"), 0o644)
 	var cases []core.Case
 	core.Generate(5, 40, func(c core.Case) { cases = append(cases, c) })
@@ -181,6 +197,7 @@ func TestPatchClassification(t *testing.T) {
 func TestCrossCertificateDetectsTamperingOnEitherSide(t *testing.T) {
 	root := t.TempDir()
 	os.MkdirAll(filepath.Join(root, "core"), 0o755)
+	pins(root)
 	os.WriteFile(filepath.Join(root, "x.go"), []byte("package x\n"), 0o644)
 	var cases []core.Case
 	core.Generate(9, 30, func(c core.Case) { cases = append(cases, c) })
@@ -222,5 +239,69 @@ func TestCrossCertificateDetectsTamperingOnEitherSide(t *testing.T) {
 	WriteJSON(cp, c)
 	if v, _ := VerifyFile(cp, root); states(v)["X1"] != "unverified" {
 		t.Fatalf("non-recomputable method must be 'unverified', got %+v", v)
+	}
+}
+
+func TestHistoricalRevisionIsRejected(t *testing.T) {
+	root, cp := mini(t)
+	raw, _ := os.ReadFile(cp)
+	v, _ := ParseStrict(raw)
+	c := v.(map[string]any)
+	delete(c, "enc_rev") // a revision-1.1 certificate has no such field
+	reseal(c)
+	WriteJSON(cp, c)
+	vd, _ := VerifyFile(cp, root)
+	if vd.AllOK || states(vd)["E1"] != "rejected" || !strings.Contains(vd.Items[0].Reasons[0], "historical") {
+		t.Fatalf("pre-1.2 certificate must be rejected as historical: %+v", vd.Items)
+	}
+}
+
+func TestHistoricalCertificateIsNotAccusedOfTampering(t *testing.T) {
+	root, cp := mini(t)
+	raw, _ := os.ReadFile(cp)
+	v, _ := ParseStrict(raw)
+	c := v.(map[string]any)
+	delete(c, "enc_rev") // and DO NOT reseal: id no longer matches, exactly like a real old-revision certificate
+	WriteJSON(cp, c)
+	vd, _ := VerifyFile(cp, root)
+	if len(vd.Items[0].Reasons) != 1 || !strings.Contains(vd.Items[0].Reasons[0], "historical") || strings.Contains(strings.Join(vd.Items[0].Reasons, ";"), "tampered") {
+		t.Fatalf("must say historical, not tampered: %+v", vd.Items[0].Reasons)
+	}
+}
+
+func TestSpecTextChangeMakesCertificatesObsolete(t *testing.T) {
+	root, cp := mini(t)
+	os.WriteFile(filepath.Join(root, "docs", "AXC1-SPEC.md"), []byte("spec v1 edited\n"), 0o644)
+	vd, _ := VerifyFile(cp, root)
+	if states(vd)["E1"] != "obsolete" || !strings.Contains(strings.Join(vd.Items[0].Reasons, ";"), "AXC1-SPEC") {
+		t.Fatalf("editing the normative text must obsolete certificates: %+v", vd.Items)
+	}
+	pins(root)
+	os.WriteFile(filepath.Join(root, "spec", "axc1-vectors.json"), []byte("{\"x\":1}\n"), 0o644)
+	vd, _ = VerifyFile(cp, root)
+	if states(vd)["E1"] != "obsolete" || !strings.Contains(strings.Join(vd.Items[0].Reasons, ";"), "vectors") {
+		t.Fatalf("editing the vectors must obsolete certificates: %+v", vd.Items)
+	}
+}
+
+func TestSourceDiffNamesTheFiles(t *testing.T) {
+	root, cp := mini(t)
+	os.WriteFile(filepath.Join(root, "core", "gen.go"), []byte("package core // edited\n"), 0o644)
+	os.WriteFile(filepath.Join(root, "extra.py"), []byte("print(1)\n"), 0o644)
+	vd, _ := VerifyFile(cp, root)
+	r := strings.Join(vd.Items[0].Reasons, ";")
+	if !strings.Contains(r, "changed=[core/gen.go]") || !strings.Contains(r, "extra=[extra.py]") {
+		t.Fatalf("verifier must name the differing files, got: %s", r)
+	}
+}
+
+func TestHashLabelDistinguishesDomainHashFromPlainSHA256(t *testing.T) {
+	h := Hash("file", []byte("abc"))
+	if !strings.HasPrefix(h, "axc1-sha256:") || strings.HasPrefix(h, "sha256:") {
+		t.Fatalf("domain-separated hashes must carry the axc1-sha256: label, got %s", h)
+	}
+	// plain sha256("abc") must NOT equal the domain hash
+	if strings.HasSuffix(h, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad") {
+		t.Fatal("domain hash collapsed to plain sha256")
 	}
 }

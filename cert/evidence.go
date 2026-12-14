@@ -62,7 +62,11 @@ func relInput(root, role, rel string) (map[string]any, error) {
 }
 
 func BuildEvidence(o BuildOpts) (map[string]any, error) {
-	manifest, _, err := SourceManifest(o.Root)
+	manifest, srcFiles, err := SourceInventory(o.Root)
+	if err != nil {
+		return nil, err
+	}
+	specPin, vecPin, err := SpecPins(o.Root)
 	if err != nil {
 		return nil, err
 	}
@@ -155,10 +159,10 @@ func BuildEvidence(o BuildOpts) (map[string]any, error) {
 	})
 
 	body := map[string]any{
-		"enc": Enc, "hash_alg": "sha256", "kind": "evidence-bundle",
+		"enc": Enc, "enc_rev": EncRev, "enc_spec": specPin, "enc_vectors": vecPin, "hash_alg": "sha256", "kind": "evidence-bundle",
 		"subject": map[string]any{
 			"kind": "host-impl", "impl_id": "tesela-core01", "language": runtime.Version(),
-			"source_manifest": manifest, "semantics": "core-0.1-arith@draft-0", "lineage": nil,
+			"source_manifest": manifest, "source_files": srcFiles, "semantics": "core-0.1-arith@draft-0", "lineage": nil,
 		},
 		"toolchain":     map[string]any{"compiler": runtime.Version() + " " + runtime.GOOS + "/" + runtime.GOARCH, "verifier": verifier},
 		"execution_env": DetectEnv(o.EnvKind),

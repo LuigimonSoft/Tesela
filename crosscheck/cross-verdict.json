@@ -1,5 +1,5 @@
 {
-  "cert_id": "sha256:a157821cbd2dd4f1b237c55325a6c01b0abac2589f24eac021a8c889f03f96f8",
+  "cert_id": "axc1-sha256:77593d3393649c71214121b64ec2a8d74e61f5430d9390d0417ebc01a63998e8",
   "cert_id_matches_content": true,
   "verifier_note": "verifier recomputes claims from referenced files; it shares code with the evidence builder (not an independent verifier)",
   "items": [
@@ -54,6 +54,18 @@
     {
       "id": "X9",
       "property": "arith.agree:tesela_m4~axiom_m4@axiom-cases",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X10",
+      "property": "arith.agree:tesela_linux~tesela_m4@tesela-cases",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X11",
+      "property": "arith.agree:tesela_m4~axiom_m4@tesela-cases",
       "result": "checked",
       "state": "current"
     }

@@ -19,7 +19,11 @@ type CrossOpts struct {
 type CrossPair struct{ ID, Property, Cases, Left, Right, Scope, Provenance string }
 
 func BuildCross(o CrossOpts) (map[string]any, error) {
-	manifest, _, err := SourceManifest(o.Root)
+	manifest, srcFiles, err := SourceInventory(o.Root)
+	if err != nil {
+		return nil, err
+	}
+	specPin, vecPin, err := SpecPins(o.Root)
 	if err != nil {
 		return nil, err
 	}
@@ -80,11 +84,11 @@ func BuildCross(o CrossOpts) (map[string]any, error) {
 		evs = append(evs, ev)
 	}
 	body := map[string]any{
-		"enc": Enc, "hash_alg": "sha256", "kind": "evidence-bundle",
+		"enc": Enc, "enc_rev": EncRev, "enc_spec": specPin, "enc_vectors": vecPin, "hash_alg": "sha256", "kind": "evidence-bundle",
 		"subject": map[string]any{
 			"kind": "cross-check", "semantics": "core-0.1-arith@draft-0", "lineage": nil,
 			"implementations": []any{
-				map[string]any{"id": "tesela-core01", "source_manifest": manifest, "language": "go"},
+				map[string]any{"id": "tesela-core01", "source_manifest": manifest, "source_files": srcFiles, "language": "go"},
 				o.Implementer,
 			},
 		},

@@ -13,9 +13,15 @@ import (
 	"strings"
 )
 
-const Enc = "axc/1"
+const (
+	Enc = "axc/1"
+	// EncRev is the normative revision of axc/1 (docs/AXC1-SPEC.md §10). Certificates carry it, covered by their id.
+	EncRev = "1.2"
+	// HashLabel marks DOMAIN-SEPARATED hashes. A conventional SHA-256 (sha256sum) is written "sha256:<hex>" and is a different value.
+	HashLabel = "axc1-sha256:"
+)
 
-// Hash = SHA-256( "axc/1" 0x00 domain 0x00 u64be(len(data)) data ), rendered "sha256:<hex>".
+// Hash = SHA-256( "axc/1" 0x00 domain 0x00 u64be(len(data)) data ), rendered "axc1-sha256:<hex>".
 func Hash(domain string, data []byte) string {
 	h := sha256.New()
 	h.Write([]byte(Enc))
@@ -26,7 +32,7 @@ func Hash(domain string, data []byte) string {
 	binary.BigEndian.PutUint64(l[:], uint64(len(data)))
 	h.Write(l[:])
 	h.Write(data)
-	return "sha256:" + hex.EncodeToString(h.Sum(nil))
+	return HashLabel + hex.EncodeToString(h.Sum(nil))
 }
 
 func HashFile(domain, path string) (string, error) {
@@ -70,4 +76,34 @@ func SourceManifest(root string) (string, []string, error) {
 		buf.WriteString(f + "\x00" + h + "\n")
 	}
 	return Hash("manifest", buf.Bytes()), files, nil
+}
+
+// SourceInventory returns the manifest hash plus the per-file list it was computed from, so a verifier can say
+// WHICH file differs instead of only "manifest changed".
+func SourceInventory(root string) (string, []any, error) {
+	m, files, err := SourceManifest(root)
+	if err != nil {
+		return "", nil, err
+	}
+	var entries []any
+	for _, f := range files {
+		h, err := HashFile("file", filepath.Join(root, filepath.FromSlash(f)))
+		if err != nil {
+			return "", nil, err
+		}
+		entries = append(entries, map[string]any{"path": f, "hash": h})
+	}
+	if entries == nil {
+		entries = []any{}
+	}
+	return m, entries, nil
+}
+
+// SpecPins returns the hashes that pin the normative axc/1 text and its reference vectors.
+func SpecPins(root string) (spec, vectors string, err error) {
+	if spec, err = HashFile("file", filepath.Join(root, "docs", "AXC1-SPEC.md")); err != nil {
+		return
+	}
+	vectors, err = HashFile("file", filepath.Join(root, "spec", "axc1-vectors.json"))
+	return
 }

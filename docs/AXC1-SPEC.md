@@ -1,6 +1,6 @@
 # axc/1 — Especificación normativa de la codificación canónica y el hash
 
-Versión: 1.1 (revisa la definición implícita de la 1.0, ver §9). Palabras **DEBE**, **NO DEBE**, **PUEDE** como en RFC 2119.
+Revisión normativa: **1.2** (ver §10 para el historial de revisiones y qué certificados siguen siendo válidos). Palabras **DEBE**, **NO DEBE**, **PUEDE** como en RFC 2119.
 Vectores de referencia: `spec/axc1-vectors.json` (20 positivos, 41 negativos, 7 de hash). Implementaciones de referencia: `cert/axc1.go` (Go) y `oracle/axc1.py` (Python). Una tercera implementación (p. ej. Rust) es conforme si y solo si pasa todos los vectores.
 
 ## 1. Modelo de valores
@@ -58,7 +58,9 @@ La salida son bytes UTF-8, sin espacio en blanco, sin salto de línea final.
 ```
 H(dominio, datos) = SHA-256( "axc/1" ∥ 0x00 ∥ dominio ∥ 0x00 ∥ u64_big_endian(len(datos)) ∥ datos )
 ```
-Se escribe `sha256:<64 hex en minúsculas>`. `dominio` es una cadena ASCII. El prefijo de longitud evita ambigüedades de frontera: `H("a","bc") ≠ H("ab","c")`. Dominios definidos: `cert`, `file`, `manifest`, `axs`, `axir`, `axn`, `cx`, `patch`, `contract`. Un identificador de certificado es `H("cert", bytes canónicos del certificado sin su campo "id")`.
+Se escribe **`axc1-sha256:<64 hex en minúsculas>`**. Esa etiqueta distingue un hash *con dominio* de un SHA-256 convencional (el de `sha256sum`/`shasum`, que se escribe `sha256:<hex>` donde haga falta citarlo y es un valor distinto, porque aquí se hashean además el prefijo, el dominio y la longitud). Un verificador DEBE rechazar un hash con dominio escrito sin la etiqueta. `dominio` es una cadena ASCII. El prefijo de longitud evita ambigüedades de frontera: `H("a","bc") ≠ H("ab","c")`. Dominios definidos: `cert`, `file`, `manifest`, `axs`, `axir`, `axn`, `cx`, `patch`, `contract`. Un identificador de certificado es `H("cert", bytes canónicos del certificado sin su campo "id")`.
+
+**Certificados:** todo certificado DEBE llevar, dentro del material que cubre su `id`, `enc_rev` (la revisión normativa con la que se emitió), `enc_spec` (hash con dominio `file` de los bytes de este documento) y `enc_vectors` (ídem de `spec/axc1-vectors.json`). Un verificador DEBE tratar como **histórico y no vigente** un certificado cuyo `enc_rev` no sea el suyo o no exista, y como `obsolete` uno cuyos `enc_spec`/`enc_vectors` ya no coincidan con los ficheros que tiene.
 
 ## 5. Conformidad
 
@@ -98,3 +100,13 @@ La versión 1.0 no especificaba el escape de cadenas: delegaba en el codificador
 - el escape de `\b` y `\f` depende de la versión de Go.
 
 Se detectó al recibir la petición de AXIOM de reimplementar el formato (RFC 0005 §3), antes de que existiera ninguna otra implementación. Los certificados emitidos con 1.0 **no** son válidos bajo 1.1 y han sido regenerados.
+
+## 10. Revisiones
+
+| Revisión | Estado | Qué cambia | Certificados |
+|---|---|---|---|
+| 1.0 | **Defectuosa, histórica** | Escape de cadenas delegado en `encoding/json` de Go (ver §9). Hashes escritos `sha256:` | No vigentes. Se conservan como registro (`docs/examples/`) |
+| 1.1 | **Superada** | Escape explícito, rechazo de entradas inválidas, vectores. Hashes aún escritos `sha256:`, indistinguibles de un SHA-256 convencional; certificados sin `enc_rev` | No vigentes |
+| **1.2** | **Vigente** | Misma codificación canónica de bytes que 1.1 (los vectores de bytes no cambian). Añade la etiqueta `axc1-sha256:`, los campos `enc_rev`/`enc_spec`/`enc_vectors`, y el inventario por fichero `source_files` | Vigentes |
+
+Motivo de 1.2: las revisiones 1.0 y 1.1 compartían identificador (`axc/1`) y prefijo de hash, de modo que un certificado antiguo no se distinguía de uno nuevo (observado por AXIOM, RFC 0006 §2). Regla: **cualquier cambio al texto de este documento o a los vectores es un cambio de revisión** y deja obsoletos los certificados anteriores, porque su `enc_spec` o `enc_vectors` dejará de coincidir.

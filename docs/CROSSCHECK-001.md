@@ -93,3 +93,9 @@ Lo que sigue sin establecerse:
 
 - **Defecto encontrado en mi `axc/1` 1.0** (delegaba el escape de cadenas en `encoding/json` de Go): bytes inválidos se sustituían por U+FFFD (cadenas distintas con el mismo hash) y U+2028/U+2029 se escapaban de forma peculiar de Go. Corregido en 1.1 con una especificación explícita (`docs/AXC1-SPEC.md`), 61 vectores, una segunda implementación en Python y fuzzing diferencial (60.000 entradas, 0 desacuerdos; el fuzzer detecta 4 defectos plantados). Los certificados emitidos con 1.0 no son válidos bajo 1.1 y se han regenerado.
 - **Batería adversaria congelada** (`battery/`): 35 pruebas escritas desde el RFC 0005. Línea base contra AXIOM 0.2.0: 18 pasan, 4 fallan (CLI heredada, palabras reservadas, límite de tamaño de nombres, `+1` en el hex del wire), 12 se omiten (hashes y `print` aún no existen) y 1 observación. Una prueba mía era incorrecta (trataba una operación vacía como fallo de transporte) y se corrigió **antes** de congelar.
+
+## 10. Actualización 004 — ficheros del M4 de Tesela y revisión 1.2
+
+- **`spec.jsonl` generado por Tesela en el M4 (31.092 líneas): idéntico byte a byte** a mi resultado en Linux (`b1520d16…`). Incorporado como X10 (Tesela Linux ⇄ Tesela M4) y X11 (Tesela M4 ⇄ AXIOM M4). El certificado conjunto tiene ahora 11 evidencias, todas `current`.
+- **Discrepancia abierta (I-017):** el certificado del M4 apunta a un manifiesto de fuentes distinto del de Linux aunque `core/gen.go` y los resultados coinciden. Su causa no se puede determinar con la revisión 1.1 porque no guardaba el inventario por fichero.
+- **Revisión 1.2 de `axc/1`** (respuesta al RFC 0006 §2): etiqueta `axc1-sha256:` para hashes con dominio, y `enc_rev`/`enc_spec`/`enc_vectors` dentro de cada certificado. El certificado M4 de la revisión 1.1 se conserva como registro histórico (`crosscheck/data/m4/tesela-evidence-m4.rev1.1.json`) y el verificador lo rechaza como tal, con un único motivo.

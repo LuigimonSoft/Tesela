@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"tesela/core01/core"
@@ -81,13 +82,24 @@ func VerifyFile(certPath, root string) (Verdict, error) {
 			roleOK[role] = true
 		}
 	}
-	// Source manifest.
+	// Source manifest: on mismatch, say WHICH files differ when the certificate carries the inventory.
 	srcReason := ""
 	subj, _ := c["subject"].(map[string]any)
-	if m, _, err := SourceManifest(root); err != nil {
+	if m, cur, err := SourceInventory(root); err != nil {
 		srcReason = "cannot read sources: " + err.Error()
 	} else if m != expectedManifest(subj) {
-		srcReason = "source manifest changed"
+		srcReason = "source manifest changed" + diffInventory(expectedInventory(subj), cur)
+	}
+	// axc/1 revision and pins of the normative text/vectors.
+	revReason, pinReason := "", ""
+	if rev := str(c, "enc_rev"); rev != EncRev {
+		revReason = fmt.Sprintf("certificate declares axc/1 revision %q (this verifier implements %q): historical record, not current evidence", rev, EncRev)
+	} else if sp, vp, err := SpecPins(root); err != nil {
+		pinReason = "cannot read axc/1 spec or vectors: " + err.Error()
+	} else if sp != str(c, "enc_spec") {
+		pinReason = "docs/AXC1-SPEC.md changed since the certificate was issued"
+	} else if vp != str(c, "enc_vectors") {
+		pinReason = "spec/axc1-vectors.json changed since the certificate was issued"
 	}
 
 	// Parse cases once if needed.
@@ -111,8 +123,21 @@ func VerifyFile(certPath, root string) (Verdict, error) {
 			}
 			it.Reasons = append(it.Reasons, why)
 		}
-		if !v.IDOK {
+		// A certificate of another axc/1 revision never matches its id under this revision's hash label:
+		// that is a version difference, not tampering, so only the historical reason is reported for it.
+		if !v.IDOK && revReason == "" {
 			bad("invalid", "certificate content does not match its id (tampered or corrupted)")
+		}
+		if revReason != "" {
+			// Nothing else about a certificate of another revision is comparable (labels, pins and inventories differ
+			// by construction), so report the single true reason rather than a pile of artefacts.
+			bad("rejected", revReason)
+			v.AllOK = false
+			v.Items = append(v.Items, it)
+			continue
+		}
+		if pinReason != "" {
+			bad("obsolete", pinReason)
 		}
 		if srcReason != "" {
 			bad("obsolete", srcReason)
@@ -224,4 +249,52 @@ func expectedManifest(subj map[string]any) string {
 		}
 	}
 	return ""
+}
+
+func expectedInventory(subj map[string]any) map[string]string {
+	list, _ := subj["source_files"].([]any)
+	if list == nil {
+		impls, _ := subj["implementations"].([]any)
+		for _, x := range impls {
+			if im, ok := x.(map[string]any); ok && str(im, "id") == "tesela-core01" {
+				list, _ = im["source_files"].([]any)
+			}
+		}
+	}
+	out := map[string]string{}
+	for _, x := range list {
+		if e, ok := x.(map[string]any); ok {
+			out[str(e, "path")] = str(e, "hash")
+		}
+	}
+	return out
+}
+
+func diffInventory(want map[string]string, cur []any) string {
+	if len(want) == 0 {
+		return " (certificate has no per-file inventory)"
+	}
+	have := map[string]string{}
+	for _, x := range cur {
+		e := x.(map[string]any)
+		have[str(e, "path")] = str(e, "hash")
+	}
+	var changed, missing, extra []string
+	for p, h := range want {
+		switch hh, ok := have[p]; {
+		case !ok:
+			missing = append(missing, p)
+		case hh != h:
+			changed = append(changed, p)
+		}
+	}
+	for p := range have {
+		if _, ok := want[p]; !ok {
+			extra = append(extra, p)
+		}
+	}
+	sort.Strings(changed)
+	sort.Strings(missing)
+	sort.Strings(extra)
+	return fmt.Sprintf(": changed=%v missing=%v extra=%v", changed, missing, extra)
 }

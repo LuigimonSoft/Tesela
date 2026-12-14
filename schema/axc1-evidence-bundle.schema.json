@@ -16,7 +16,10 @@
     "assumptions",
     "evidence",
     "pending_obligations",
-    "approval"
+    "approval",
+    "enc_rev",
+    "enc_spec",
+    "enc_vectors"
   ],
   "additionalProperties": false,
   "properties": {
@@ -78,6 +81,24 @@
         },
         "implementations": {
           "type": "array"
+        },
+        "source_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "hash"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "hash": {
+                "$ref": "#/$defs/hash"
+              }
+            }
+          }
         }
       }
     },
@@ -265,12 +286,21 @@
           "type": "string"
         }
       }
+    },
+    "enc_rev": {
+      "const": "1.2"
+    },
+    "enc_spec": {
+      "$ref": "#/$defs/hash"
+    },
+    "enc_vectors": {
+      "$ref": "#/$defs/hash"
     }
   },
   "$defs": {
     "hash": {
       "type": "string",
-      "pattern": "^(sha256:[0-9a-f]{64}|axs:sha256:[0-9a-f]+|axir:sha256:[0-9a-f]+|axn:sha256:[0-9a-f]+)$"
+      "pattern": "^axc1-sha256:[0-9a-f]{64}$"
     },
     "evidence": {
       "type": "object",

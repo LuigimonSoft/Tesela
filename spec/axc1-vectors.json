@@ -1,7 +1,8 @@
 {
  "axc1_vectors": 1,
+ "revision": "1.2",
  "note": "An implementation conforms iff for every vector: result 'ok' => canonical bytes equal canonical_hex and H('cert', bytes) equals hash_cert; result 'reject' => the input is rejected. Reasons are informative only.",
- "hash_definition": "H(domain,data) = sha256( 'axc/1' 0x00 domain 0x00 u64be(len(data)) data ), rendered 'sha256:<hex>'",
+ "hash_definition": "H(domain,data) = sha256( 'axc/1' 0x00 domain 0x00 u64be(len(data)) data ), rendered 'axc1-sha256:<hex>' (a conventional sha256sum is 'sha256:<hex>' and is a different value)",
  "vectors": [
   {
    "id": "P01",
@@ -10,7 +11,7 @@
    "result": "ok",
    "canonical_hex": "7b2261223a322c2262223a317d",
    "canonical_text": "{\"a\":2,\"b\":1}",
-   "hash_cert": "sha256:3882f3da58d8d3d141bfabc9bfe97c12740541abc9a0d0a0df653231108f2a52"
+   "hash_cert": "axc1-sha256:3882f3da58d8d3d141bfabc9bfe97c12740541abc9a0d0a0df653231108f2a52"
   },
   {
    "id": "P02",
@@ -19,7 +20,7 @@
    "result": "ok",
    "canonical_hex": "7b2261223a5b312c325d2c2262223a7b7d7d",
    "canonical_text": "{\"a\":[1,2],\"b\":{}}",
-   "hash_cert": "sha256:77ccc75a0980b16edf5c47d323fec948b6e2f56b9408560de789ef8eae1c5550"
+   "hash_cert": "axc1-sha256:77ccc75a0980b16edf5c47d323fec948b6e2f56b9408560de789ef8eae1c5550"
   },
   {
    "id": "P03",
@@ -28,7 +29,7 @@
    "result": "ok",
    "canonical_hex": "7b2230223a342c2242223a322c225f223a332c2261223a317d",
    "canonical_text": "{\"0\":4,\"B\":2,\"_\":3,\"a\":1}",
-   "hash_cert": "sha256:eb382cccb41480107d358d30183577910e48cdebd2702ac5c2c21bd7d5f2c57a"
+   "hash_cert": "axc1-sha256:eb382cccb41480107d358d30183577910e48cdebd2702ac5c2c21bd7d5f2c57a"
   },
   {
    "id": "P04",
@@ -37,7 +38,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a225c225c5c2f5c625c665c6e5c725c745c75303030315c7530303166227d",
    "canonical_text": "{\"s\":\"\\\"\\\\/\\b\\f\\n\\r\\t\\u0001\\u001f\"}",
-   "hash_cert": "sha256:1b0dc0ac93392c3f508ded1bd566bb46be30b2201a47e9fa0e66fdd8be87cac5"
+   "hash_cert": "axc1-sha256:1b0dc0ac93392c3f508ded1bd566bb46be30b2201a47e9fa0e66fdd8be87cac5"
   },
   {
    "id": "P05",
@@ -46,7 +47,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a22e280a8e280a9227d",
    "canonical_text": "{\"s\":\"\u2028\u2029\"}",
-   "hash_cert": "sha256:f897b65064b8bdea113bf5f7acd6d585d0bc857b872a35c56abe3125f2cdf6b5"
+   "hash_cert": "axc1-sha256:f897b65064b8bdea113bf5f7acd6d585d0bc857b872a35c56abe3125f2cdf6b5"
   },
   {
    "id": "P06",
@@ -55,7 +56,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a227f227d",
    "canonical_text": "{\"s\":\"\u007f\"}",
-   "hash_cert": "sha256:d1978f97897669c7a1b750d5cc41256f0ef5739898aec4f0b4ef63ca95c5719c"
+   "hash_cert": "axc1-sha256:d1978f97897669c7a1b750d5cc41256f0ef5739898aec4f0b4ef63ca95c5719c"
   },
   {
    "id": "P07",
@@ -64,7 +65,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a22f09f9880227d",
    "canonical_text": "{\"s\":\"\ud83d\ude00\"}",
-   "hash_cert": "sha256:af8207da11ee56f4b5c6bc2a2c877d944f9fed9154500d9b955b77bc7cc9d310"
+   "hash_cert": "axc1-sha256:af8207da11ee56f4b5c6bc2a2c877d944f9fed9154500d9b955b77bc7cc9d310"
   },
   {
    "id": "P08",
@@ -73,7 +74,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a22f09f9880227d",
    "canonical_text": "{\"s\":\"\ud83d\ude00\"}",
-   "hash_cert": "sha256:af8207da11ee56f4b5c6bc2a2c877d944f9fed9154500d9b955b77bc7cc9d310"
+   "hash_cert": "axc1-sha256:af8207da11ee56f4b5c6bc2a2c877d944f9fed9154500d9b955b77bc7cc9d310"
   },
   {
    "id": "P09",
@@ -82,7 +83,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a2265cc81227d",
    "canonical_text": "{\"s\":\"e\u0301\"}",
-   "hash_cert": "sha256:15e07df84ca8d1815a242f605a34cdbd5e7a26ba301c36c71d264e4710687455"
+   "hash_cert": "axc1-sha256:15e07df84ca8d1815a242f605a34cdbd5e7a26ba301c36c71d264e4710687455"
   },
   {
    "id": "P10",
@@ -91,7 +92,7 @@
    "result": "ok",
    "canonical_hex": "5b302c2d312c393030373139393235343734303939322c2d393030373139393235343734303939325d",
    "canonical_text": "[0,-1,9007199254740992,-9007199254740992]",
-   "hash_cert": "sha256:a789b8964865d8d450bbf726ce5450467f3d97dcf4cb616ced2bb32a4f431d46"
+   "hash_cert": "axc1-sha256:a789b8964865d8d450bbf726ce5450467f3d97dcf4cb616ced2bb32a4f431d46"
   },
   {
    "id": "P11",
@@ -100,7 +101,7 @@
    "result": "ok",
    "canonical_hex": "5b7b7d2c5b5d2c22225d",
    "canonical_text": "[{},[],\"\"]",
-   "hash_cert": "sha256:705f6c4409daf8454f7e3b8e2fe27f0c2a3d64174e388e62d1e25e9f6441120c"
+   "hash_cert": "axc1-sha256:705f6c4409daf8454f7e3b8e2fe27f0c2a3d64174e388e62d1e25e9f6441120c"
   },
   {
    "id": "P12",
@@ -109,7 +110,7 @@
    "result": "ok",
    "canonical_hex": "5b747275652c66616c73652c6e756c6c5d",
    "canonical_text": "[true,false,null]",
-   "hash_cert": "sha256:f6e02e81501311a4c0c73fe5b5875caeff5cd363fc6835a352e61a0d35f0db7c"
+   "hash_cert": "axc1-sha256:f6e02e81501311a4c0c73fe5b5875caeff5cd363fc6835a352e61a0d35f0db7c"
   },
   {
    "id": "P13",
@@ -118,7 +119,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a223c3e2627227d",
    "canonical_text": "{\"s\":\"<>&'\"}",
-   "hash_cert": "sha256:09411f6e11be9f45db72140e0fe5065188500412f9b98f9377785085fdb561ae"
+   "hash_cert": "axc1-sha256:09411f6e11be9f45db72140e0fe5065188500412f9b98f9377785085fdb561ae"
   },
   {
    "id": "P14",
@@ -127,7 +128,7 @@
    "result": "ok",
    "canonical_hex": "5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d",
    "canonical_text": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
-   "hash_cert": "sha256:d12abb33e028dacf9859e43d7d9cc3275f9160b3a77d6c0f33af6537f5210a4c"
+   "hash_cert": "axc1-sha256:d12abb33e028dacf9859e43d7d9cc3275f9160b3a77d6c0f33af6537f5210a4c"
   },
   {
    "id": "P15",
@@ -136,7 +137,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a22c3a9f09f9880227d",
    "canonical_text": "{\"s\":\"\u00e9\ud83d\ude00\"}",
-   "hash_cert": "sha256:807aee73e4235379f0a2f0739398efb457f4864c3c5c826bbd63488a874905a1"
+   "hash_cert": "axc1-sha256:807aee73e4235379f0a2f0739398efb457f4864c3c5c826bbd63488a874905a1"
   },
   {
    "id": "P16",
@@ -145,7 +146,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a225c7530303030227d",
    "canonical_text": "{\"s\":\"\\u0000\"}",
-   "hash_cert": "sha256:8d701c7fa55e43a686ad5daebcf5f668c4a661ebaf19091f9767c088644a59f5"
+   "hash_cert": "axc1-sha256:8d701c7fa55e43a686ad5daebcf5f668c4a661ebaf19091f9767c088644a59f5"
   },
   {
    "id": "P17",
@@ -154,7 +155,7 @@
    "result": "ok",
    "canonical_hex": "7b22615c2262223a317d",
    "canonical_text": "{\"a\\\"b\":1}",
-   "hash_cert": "sha256:76ae2def5ac579c6f488877f9a759a4fbef5cfd5c34f5b765944e75987e76eaa"
+   "hash_cert": "axc1-sha256:76ae2def5ac579c6f488877f9a759a4fbef5cfd5c34f5b765944e75987e76eaa"
   },
   {
    "id": "P18",
@@ -163,7 +164,7 @@
    "result": "ok",
    "canonical_hex": "7b2261223a322c2262223a317d",
    "canonical_text": "{\"a\":2,\"b\":1}",
-   "hash_cert": "sha256:3882f3da58d8d3d141bfabc9bfe97c12740541abc9a0d0a0df653231108f2a52"
+   "hash_cert": "axc1-sha256:3882f3da58d8d3d141bfabc9bfe97c12740541abc9a0d0a0df653231108f2a52"
   },
   {
    "id": "P19",
@@ -172,7 +173,7 @@
    "result": "ok",
    "canonical_hex": "7b2273223a225c6e5c72227d",
    "canonical_text": "{\"s\":\"\\n\\r\"}",
-   "hash_cert": "sha256:df949f112fc705835495506149cbbb3d1952a81d129f686f764b95b2da146e3f"
+   "hash_cert": "axc1-sha256:df949f112fc705835495506149cbbb3d1952a81d129f686f764b95b2da146e3f"
   },
   {
    "id": "P20",
@@ -181,7 +182,7 @@
    "result": "ok",
    "canonical_hex": "7b2261223a312c2262223a317d",
    "canonical_text": "{\"a\":1,\"b\":1}",
-   "hash_cert": "sha256:593de16a894717970e4b9183d4d3979fc8d7dd4388e4a2497341bb871ab5e0c8"
+   "hash_cert": "axc1-sha256:593de16a894717970e4b9183d4d3979fc8d7dd4388e4a2497341bb871ab5e0c8"
   },
   {
    "id": "N01",
@@ -475,37 +476,37 @@
   {
    "domain": "cert",
    "data_hex": "",
-   "hash": "sha256:ae59114397667a955262d07c4282a5d5e4350e88a5c9fdd3cd5bb002fac0dd9f"
+   "hash": "axc1-sha256:ae59114397667a955262d07c4282a5d5e4350e88a5c9fdd3cd5bb002fac0dd9f"
   },
   {
    "domain": "cert",
    "data_hex": "7b7d",
-   "hash": "sha256:3ec491a26f40fe4f95ae644db8feda7d030f9d4fc71718a981ac9f6d55272fdd"
+   "hash": "axc1-sha256:3ec491a26f40fe4f95ae644db8feda7d030f9d4fc71718a981ac9f6d55272fdd"
   },
   {
    "domain": "file",
    "data_hex": "7b7d",
-   "hash": "sha256:813e4179508d86c8e3cac0881bdd1232810b25320988cf609038120d7094f526"
+   "hash": "axc1-sha256:813e4179508d86c8e3cac0881bdd1232810b25320988cf609038120d7094f526"
   },
   {
    "domain": "manifest",
    "data_hex": "7b7d",
-   "hash": "sha256:15f7e05bef6e0b6546b490a8690bfcf29c2c1ce5a91dca1c7ab9a99628934cf4"
+   "hash": "axc1-sha256:15f7e05bef6e0b6546b490a8690bfcf29c2c1ce5a91dca1c7ab9a99628934cf4"
   },
   {
    "domain": "a",
    "data_hex": "6263",
-   "hash": "sha256:c8dbc7b415efdf3bb895eafa7f902c3a62a5ca086240a63241c73ac1b6872f60"
+   "hash": "axc1-sha256:c8dbc7b415efdf3bb895eafa7f902c3a62a5ca086240a63241c73ac1b6872f60"
   },
   {
    "domain": "ab",
    "data_hex": "63",
-   "hash": "sha256:240cf5ca450599e1fde92a3eca23d9e13a0be2a4dae7f13249236109062fca64"
+   "hash": "axc1-sha256:240cf5ca450599e1fde92a3eca23d9e13a0be2a4dae7f13249236109062fca64"
   },
   {
    "domain": "cert",
    "data_hex": "7b2261223a317d",
-   "hash": "sha256:6e38751d6047bb2bc39d3d00996a9efffd990e310ef63d28e4ebc0e1e4d39f75"
+   "hash": "axc1-sha256:6e38751d6047bb2bc39d3d00996a9efffd990e310ef63d28e4ebc0e1e4d39f75"
   }
  ]
 }

@@ -17,6 +17,9 @@
   ],
   "deps": [],
   "enc": "axc/1",
+  "enc_rev": "1.2",
+  "enc_spec": "axc1-sha256:ded2e2e3306873f704b2f8e8b35949974c682a9668db2d9497648c8a8aebed9a",
+  "enc_vectors": "axc1-sha256:8452731e54dc86e7f67c7773fe8d554404821f84305840455950fafc0990d3f2",
   "evidence": [
     {
       "claim": {
@@ -137,32 +140,32 @@
     "n_per_stratum": 1500,
     "name": "tcore-strata/1",
     "seed": "42",
-    "source": "sha256:68e8fc38f887cdccccf55a95f3bdb54c4b96ff325dc23993342c312d4c5c7f23"
+    "source": "axc1-sha256:68e8fc38f887cdccccf55a95f3bdb54c4b96ff325dc23993342c312d4c5c7f23"
   },
   "hash_alg": "sha256",
-  "id": "sha256:257c33a5f482758c67137b76d331375668079cecec7523b15133f04ff9490e45",
+  "id": "axc1-sha256:b104b260e9632e9c20ccd1f6e238950c5239429cd2aeeb6d13574e6592714077",
   "inputs": [
     {
       "count": 31092,
-      "hash": "sha256:9344abaea5eb1d03b2e6e545799f0264ee6028cba1cbfc05373752b646e15dff",
+      "hash": "axc1-sha256:9344abaea5eb1d03b2e6e545799f0264ee6028cba1cbfc05373752b646e15dff",
       "path": "results/cases.jsonl",
       "role": "cases"
     },
     {
       "count": 31092,
-      "hash": "sha256:60aa9b8e120a1ad8e834919da7520ce764dc87fc8faa8c9cf7314138635dd8b2",
+      "hash": "axc1-sha256:60aa9b8e120a1ad8e834919da7520ce764dc87fc8faa8c9cf7314138635dd8b2",
       "path": "results/spec.jsonl",
       "role": "results_spec"
     },
     {
       "count": 31092,
-      "hash": "sha256:60aa9b8e120a1ad8e834919da7520ce764dc87fc8faa8c9cf7314138635dd8b2",
+      "hash": "axc1-sha256:60aa9b8e120a1ad8e834919da7520ce764dc87fc8faa8c9cf7314138635dd8b2",
       "path": "results/machine.jsonl",
       "role": "results_machine"
     },
     {
       "count": 31092,
-      "hash": "sha256:60aa9b8e120a1ad8e834919da7520ce764dc87fc8faa8c9cf7314138635dd8b2",
+      "hash": "axc1-sha256:60aa9b8e120a1ad8e834919da7520ce764dc87fc8faa8c9cf7314138635dd8b2",
       "path": "results/oracle.jsonl",
       "role": "results_oracle_py"
     }
@@ -180,10 +183,108 @@
     "language": "go1.22.2",
     "lineage": null,
     "semantics": "core-0.1-arith@draft-0",
-    "source_manifest": "sha256:785e583bd3fe43dce12abbdbed33044b69ee0758e482dff53e9af687271390d0"
+    "source_files": [
+      {
+        "hash": "axc1-sha256:263fb49c4ebb0af184aa66333ac70ce24a1888d0d907f3c1791dc2026b245eab",
+        "path": "battery/axiom_021_adversarial.py"
+      },
+      {
+        "hash": "axc1-sha256:11e126679d491c95509b484e8ca3cccc75bba813809ad9ce6133fe9a82798adf",
+        "path": "cert/axc1.go"
+      },
+      {
+        "hash": "axc1-sha256:f55b79cead4f35898f0fe88257d4aecfb0ea1616854fdc3ea3bbf27bc329bfc7",
+        "path": "cert/axc1_test.go"
+      },
+      {
+        "hash": "axc1-sha256:ef2750826e842f641fe6d0b7edbeb9ee57631277163d3276ebf385c83a3e09b3",
+        "path": "cert/canon.go"
+      },
+      {
+        "hash": "axc1-sha256:88e345e7b3ca992b99e4d0f6817de2338b9ffcf794349bee368e03d42e6ee9a6",
+        "path": "cert/cert_test.go"
+      },
+      {
+        "hash": "axc1-sha256:2253f155f6d52ea9356ebbb9e74f410eeefaa082a489b751685a3eb6c56ffc79",
+        "path": "cert/cross.go"
+      },
+      {
+        "hash": "axc1-sha256:a9d13ae3da5d2ea8b538315854738262b05dce7cccd711a58eeccd3c1b205c36",
+        "path": "cert/evidence.go"
+      },
+      {
+        "hash": "axc1-sha256:fd661481bbbd6a7609d5bb64bde8144d10effd7b86bef8193f5f36ada26c5d27",
+        "path": "cert/patch.go"
+      },
+      {
+        "hash": "axc1-sha256:8cad64145a52550a9345780de43472588cf66b4fdd668bcbbf1a0825dcdedf9a",
+        "path": "cert/verify.go"
+      },
+      {
+        "hash": "axc1-sha256:b5a2e355220786f5978974e75e2da2046a71cade1e8f23d57c40da94baadff64",
+        "path": "cmd/tcore/main.go"
+      },
+      {
+        "hash": "axc1-sha256:814f2ac40f994a1010f760f8f52f220b7dc730b9ebed31f09f17e1d91101b944",
+        "path": "core/core_test.go"
+      },
+      {
+        "hash": "axc1-sha256:5375224a22d57bfe0abfcde149c1ac6bed576a4b0d034f240f02bccd0c7a85fd",
+        "path": "core/diff.go"
+      },
+      {
+        "hash": "axc1-sha256:68e8fc38f887cdccccf55a95f3bdb54c4b96ff325dc23993342c312d4c5c7f23",
+        "path": "core/gen.go"
+      },
+      {
+        "hash": "axc1-sha256:b60bcdb5278d37975fb491196f6387903a58a4976728c49872d724b22b36325f",
+        "path": "core/machine.go"
+      },
+      {
+        "hash": "axc1-sha256:d49ededd25f664a22af18accccd99e1e682f7b23c825645d366b0fa37366e3b3",
+        "path": "core/mutants.go"
+      },
+      {
+        "hash": "axc1-sha256:628dfb77866b27aa89e506964206aa6eaeb3408ab9aa80cc33edcce32e2ca382",
+        "path": "core/spec.go"
+      },
+      {
+        "hash": "axc1-sha256:edbad072289c38818e8b0bbaf22743997d6fed58ecbf9979b9cb23f94004728b",
+        "path": "core/types.go"
+      },
+      {
+        "hash": "axc1-sha256:fb5fbe7df3a7c8f9fe548fd010075aa760012aba42c7eadb1b183c55d87b46ba",
+        "path": "core/wire.go"
+      },
+      {
+        "hash": "axc1-sha256:0c2b123f3cb80fc0eff0908ad160e648fb9e06acff647434462787d53966d850",
+        "path": "crosscheck/axs_probe.py"
+      },
+      {
+        "hash": "axc1-sha256:0001d3c269fa92a86a9191376f7dca9b67648dec6dce693896c2b75786ba7f90",
+        "path": "go.mod"
+      },
+      {
+        "hash": "axc1-sha256:5015400855f3a53b115ce43bc6d2f166f23c4d16ef4eaf4bfd9b46161026d1aa",
+        "path": "oracle/axc1.py"
+      },
+      {
+        "hash": "axc1-sha256:3e906d07961746d45a94b2d7a6497d03a7d4e5e1eb9e5ecab8b9e93046600e72",
+        "path": "oracle/oracle.py"
+      },
+      {
+        "hash": "axc1-sha256:3c47741bc00bff7784a4d3cef849fe6540f98335a03ba6ef22678d0ea07fde4a",
+        "path": "spec/diff_fuzz.py"
+      },
+      {
+        "hash": "axc1-sha256:3597fc70f1cc3275819fa2052f6b5d65b20cc9a9a3419ce89d644dc1622ee890",
+        "path": "spec/make_vectors.py"
+      }
+    ],
+    "source_manifest": "axc1-sha256:9117c3249c9d3555eafcac63356091de86f5a5e9143557f2c9b6449d37cbe007"
   },
   "toolchain": {
     "compiler": "go1.22.2 linux/amd64",
-    "verifier": "tcore@sha256:9f8e33e1e8cfe3368a4739f672fdc1b433dc01c34537a428f41e2f0122ff6e9c"
+    "verifier": "tcore@axc1-sha256:8dab13704a9264f10f82e30da90a1834ae5a27ed66b64b06aa85c83761f9a1c0"
   }
 }
