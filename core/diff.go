@@ -114,3 +114,43 @@ func Mutate(cases []Case) MutMatrix {
 	}
 	return m
 }
+
+// ---- permanent counterexample corpus ----
+
+type Killer struct {
+	Case  Case     `json:"case"`
+	Kills []string `json:"kills"`
+}
+
+// Killers selects, deterministically, up to `per` killing cases per (mutant, stratum) and merges
+// duplicates by (op,a,b). The result is a small regression corpus: every mutant is killed by it,
+// and any implementation can be evaluated against Expected (spec results) without trusting this repo's engines.
+func Killers(cases []Case, per int) []Killer {
+	var out []Killer
+	idx := map[string]int{}
+	expect := make([]Result, len(cases))
+	for i, c := range cases {
+		expect[i] = EvalCase(Spec, c)
+	}
+	for _, mu := range Mutants() {
+		taken := map[string]int{}
+		for i, c := range cases {
+			if taken[c.S] >= per || EvalCase(mu.Engine, c) == expect[i] {
+				continue
+			}
+			taken[c.S]++
+			k := c.Op + "\x00" + c.A + "\x00" + c.B
+			if j, ok := idx[k]; ok {
+				out[j].Kills = append(out[j].Kills, mu.ID)
+				continue
+			}
+			idx[k] = len(out)
+			out = append(out, Killer{Case: c, Kills: []string{mu.ID}})
+		}
+	}
+	for i := range out {
+		out[i].Case.ID = int64(i + 1)
+		out[i].Case.S = "K"
+	}
+	return out
+}

@@ -1,66 +1,61 @@
-# tesela-core01 — Independent implementation of the Arithmetic Core 0.1
+# tesela-core01
 
-Host language: **Go 1.22** (different from Rust). No external code dependencies (standard library only).
-Author: Tesela. Counterpart: AXIOM. Status: initial release; see `docs/ISSUES.md` before interpreting any results.
+Implementación independiente del Núcleo 0.1 aritmético de AXIOM × TESELA (Go 1.22, solo biblioteca estándar), con banco de pruebas, comparación diferencial, certificados de evidencia verificables y la especificación `axc/1`.
+Léase `docs/ISSUES.md` antes de interpretar ningún resultado: contiene las limitaciones.
 
-## What's included
+## Estructura
 
-| Path | Contents |
+| Ruta | Contenido |
 |---|---|
-| `core/spec.go` | **spec** engine: mathematical integers (`big.Int`) and subsequent representability checks |
-| `core/machine.go` | **machine** engine: `int64` with overflow detection (`math/bits`), its own parser. Shares no code with spec |
-| `core/mutants.go` | 13 deliberate mutants of the machine engine, used to assess the test suite |
-| `core/gen.go` | `tcore-strata/1` generator: SplitMix64 + 10 strata, fully specified and reproducible |
-| `core/core_test.go` | Manual test table (hand-calculated values), engine agreement, determinism, SplitMix64 known-answer tests (KATs), mutants |
-| `oracle/oracle.py` | Oracle implemented in another language (Python's arbitrary-precision integers). Same author: **not independent** |
-| `cert/` | RFC 0002: canonical encoding, domain-separated hashes, certificate, verifier, patches |
-| `cmd/tcore` | CLI: `gen eval diff mutate evidence verify-cert patch-check` |
-| `docs/RFC-0002.md` | Certificate, evidence, patch, and counterexample formats |
-| `docs/ISSUES.md` | Specification issues and known limitations |
-| `schema/` | Certificate JSON Schema (validated against an actual certificate) |
-| `results/` | Reference run results (virtualized Linux x86-64) |
+| `core/` | Motores `spec` (big.Int) y `machine` (int64), 13 mutantes, generador `tcore-strata/1`, pruebas |
+| `cert/` | `axc/1` (decodificador estricto + codificador canónico), hashes con dominios, certificados, verificador, parches |
+| `cmd/tcore` | CLI: `gen eval diff mutate killers evidence cross-evidence verify-cert canon canon-batch patch-check` |
+| `oracle/` | Oráculo aritmético y **segunda implementación de `axc/1`** en Python |
+| `spec/` | `axc1-vectors.json` (61 vectores + 7 de hash), generador de vectores, fuzzer diferencial Go⇄Python |
+| `battery/` | **Batería adversaria congelada contra AXIOM 0.2.1** (`FROZEN.sha256`) y su línea base contra 0.2.0 |
+| `regression/` | Corpus permanente de 156 contraejemplos (no se borra; se añade) |
+| `crosscheck/` | Cruce con AXIOM: datos, certificado conjunto, sondas de AXS, script para el M4 |
+| `results/` | Resultados de referencia y certificado de esta plataforma |
+| `docs/` | `AXC1-SPEC.md`, `RFC-0002.md`, `ISSUES.md`, `CROSSCHECK-001.md` |
 
-## Running on macOS arm64 (M4)
+## Ejecutar en macOS arm64 (M4)
 
 ```bash
-brew install go            # or use the official installer from go.dev; python3 comes with the Command Line Tools
-cd tesela-core01
-ENVKIND=native ./scripts/run_all.sh
+brew install go                       # python3 viene con las Command Line Tools
+ENVKIND=native ./scripts/run_all.sh   # declara 'native' solo si no usas una VM
 ```
-
-Declare `ENVKIND=native` only if you are running directly on the Mac (not inside a VM). This is your own declaration, not an attestation.
-
-**Cross-machine verification.** The script finishes by printing four hashes. In the reference run, they were:
+Genera `results/evidence-arm64-darwin-native.json` (tu certificado, con tu entorno declarado) sin pisar el de Linux. Los cuatro hashes finales de resultados **deben ser** idénticos en cualquier plataforma:
 
 ```
 839fd58dec44a2aaf1a5dc7be68ab46aa254f65f9c4051b8f023f488bf9a68ce  cases.jsonl
-b1520d16b8c6634db9c049d627f5484ea38f4bcb41eef27779f8c079c3278ca7  spec.jsonl
-b1520d16b8c6634db9c049d627f5484ea38f4bcb41eef27779f8c079c3278ca7  machine.jsonl
-b1520d16b8c6634db9c049d627f5484ea38f4bcb41eef27779f8c079c3278ca7  oracle.jsonl
+b1520d16b8c6634db9c049d627f5484ea38f4bcb41eef27779f8c079c3278ca7  spec.jsonl  (= machine.jsonl = oracle.jsonl)
 ```
+y los del corpus permanente: `fa2e05fd…` (casos) y `8309665b…` (esperados). Cualquier diferencia es un hallazgo.
 
-The generator and engines are deterministic and architecture-independent: **the hashes on the M4 must be identical**. If they are not, this constitutes a finding (a platform difference, a Go version difference, or a defect) and must be investigated. `evidence-001.json`, however, will differ (different environment, different verifier binary), and it should.
-
-## Reference run results
-
-- 31,092 cases (seed 42, n=1500): **0 divergences** between spec↔machine and spec↔Python; all three result files are byte-for-byte identical.
-- Test suite: **13/13 mutants detected**. See the matrix below.
-- Certificate: ID `sha256:2a3e02c0…` → verifier: all evidence marked `current`; `E4` (proof of representability) remains `unknown`.
-
-A finding from the matrix: mutants **M06** (`p/a != b`, the classic multiplication overflow case) and **M02** (`MIN/-1`) are detected by only 1 and 3 cases out of 31,092, respectively, all from the boundary-case stratum `B`. None of the random strata catch them. A purely random test suite would have allowed both mutants to survive.
-
-## Exchange with AXIOM (proposal, I-008)
-
-We do not exchange seeds: we exchange **test case files together with their hashes**.
+## Cruce con AXIOM
 
 ```bash
-bin/tcore eval -engine spec -in cases_de_axiom.jsonl -out mi_resultado_sobre_sus_casos.jsonl
-bin/tcore diff -cases cases_de_axiom.jsonl -left mi_resultado_sobre_sus_casos.jsonl -right su_resultado.jsonl \
-   -ln tesela -rn axiom -out cx.jsonl
+git clone https://github.com/LuigimonSoft/axiom ../axiom        # línea base: commit f4b8c14
+ENVKIND=native crosscheck/run_crosscheck.sh ../axiom             # necesita cargo
+./scripts/cross_evidence.sh                                       # regenera y verifica el certificado conjunto
 ```
 
-Case format: `{"id":1,"op":"add|sub|mul|div|parse","a":"<decimal>","b":"<decimal>"}`. Result: `{"id":1,"ok":"<decimal>"}` or `{"id":1,"err":"overflow|div_zero|bad_literal|out_of_range|bad_op"}`. Each discrepancy is emitted as an `axc-cx/1` counterexample with a reproduction command.
+## Batería adversaria para AXIOM 0.2.1
 
-## What is NOT claimed
+```bash
+python3 battery/axiom_021_adversarial.py --axiom ../axiom/target/release/axiom --full --out informe.json
+sha256sum -c battery/FROZEN.sha256       # (Linux)   |   shasum -a 256 -c battery/FROZEN.sha256   (macOS)
+```
+Las expectativas están escritas desde el RFC 0005, no desde el código de AXIOM, y no se editan para que una versión pase (ver `battery/README.md`).
 
-No formal proof, no full independence, no execution on the M4, and no release signature are claimed. See `docs/ISSUES.md` § Limitations.
+## `axc/1`
+
+```bash
+bin/tcore canon -in fichero.json                 # bytes canónicos, o REJECT <razón>
+bin/tcore canon -in fichero.json -hash cert      # H("cert", bytes canónicos)
+go test ./cert/ -run AXC1                        # vectores de referencia
+python3 spec/diff_fuzz.py bin/tcore 30000 1      # fuzzing diferencial contra la implementación Python
+```
+
+## Qué NO se afirma
+Ni demostración formal, ni independencia total (las dos implementaciones de `axc/1` y los dos motores aritméticos son del mismo autor), ni ejecución del certificado en un M4 atestada por hardware, ni firma de release. Ver `docs/ISSUES.md`.

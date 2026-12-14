@@ -1,0 +1,258 @@
+{
+ "battery_version": "1",
+ "axiom_binary": "/home/claude/ax/target/release/axiom",
+ "summary": {
+  "PASS": 18,
+  "FAIL": 4,
+  "SKIP": 12,
+  "INFO": 1,
+  "ERROR": 0
+ },
+ "results": [
+  {
+   "id": "R1.wire",
+   "rfc_ref": "\u00a71 gram\u00e1tica \u00fanica",
+   "expectation": "wire must equal the Tesela spec for every literal (value or error code)",
+   "status": "PASS",
+   "detail": "0 of 637 mismatches"
+  },
+  {
+   "id": "R1.cli",
+   "rfc_ref": "\u00a71 'sin excepciones silenciosas para la CLI heredada'",
+   "expectation": "the CLI must accept exactly the literals wire accepts, with the same value",
+   "status": "FAIL",
+   "detail": "15 of 635 mismatches; first: [('-0', ('ok', '0'), ('lit', 'bad_literal')), ('+0', ('ok', '0'), ('lit', 'bad_literal')), ('00', ('ok', '0'), ('lit', 'bad_literal')), ('01', ('ok', '1'), ('lit', 'bad_literal'))]"
+  },
+  {
+   "id": "R1.run",
+   "rfc_ref": "\u00a71",
+   "expectation": "`run` must accept exactly the literals wire accepts, with the same value and the same error code",
+   "status": "PASS",
+   "detail": "0 of 635 mismatches"
+  },
+  {
+   "id": "R2.wire",
+   "rfc_ref": "\u00a71 'prioridad de errores ... contrato verificable'",
+   "expectation": "operand a's literal error first, then b's, then arithmetic; grammar error before range error",
+   "status": "PASS",
+   "detail": "0 of 36 mismatches"
+  },
+  {
+   "id": "R2.run",
+   "rfc_ref": "\u00a71",
+   "expectation": "`run` must apply the same priority as wire",
+   "status": "PASS",
+   "detail": "0 of 36 mismatches"
+  },
+  {
+   "id": "R3.hex.plus-prefix",
+   "rfc_ref": "\u00a75 pruebas adversarias sobre hexadecimal",
+   "expectation": "exactly one encoding per byte string; a malformed transport line must be rejected (nonzero exit or an explicit protocol/hex error)",
+   "status": "FAIL",
+   "detail": "malformed transport line was processed as a valid request"
+  },
+  {
+   "id": "R3.hex.odd-length",
+   "rfc_ref": "\u00a75 pruebas adversarias sobre hexadecimal",
+   "expectation": "exactly one encoding per byte string; a malformed transport line must be rejected (nonzero exit or an explicit protocol/hex error)",
+   "status": "PASS",
+   "detail": "rejected"
+  },
+  {
+   "id": "R3.hex.non-hex",
+   "rfc_ref": "\u00a75 pruebas adversarias sobre hexadecimal",
+   "expectation": "exactly one encoding per byte string; a malformed transport line must be rejected (nonzero exit or an explicit protocol/hex error)",
+   "status": "PASS",
+   "detail": "rejected"
+  },
+  {
+   "id": "R3.hex.0x-prefix",
+   "rfc_ref": "\u00a75 pruebas adversarias sobre hexadecimal",
+   "expectation": "exactly one encoding per byte string; a malformed transport line must be rejected (nonzero exit or an explicit protocol/hex error)",
+   "status": "PASS",
+   "detail": "rejected"
+  },
+  {
+   "id": "R3.hex.inner-space",
+   "rfc_ref": "\u00a75 pruebas adversarias sobre hexadecimal",
+   "expectation": "exactly one encoding per byte string; a malformed transport line must be rejected (nonzero exit or an explicit protocol/hex error)",
+   "status": "PASS",
+   "detail": "rejected"
+  },
+  {
+   "id": "R3.hex.two-fields",
+   "rfc_ref": "\u00a75 pruebas adversarias sobre hexadecimal",
+   "expectation": "exactly one encoding per byte string; a malformed transport line must be rejected (nonzero exit or an explicit protocol/hex error)",
+   "status": "PASS",
+   "detail": "rejected"
+  },
+  {
+   "id": "R3.hex.four-fields",
+   "rfc_ref": "\u00a75 pruebas adversarias sobre hexadecimal",
+   "expectation": "exactly one encoding per byte string; a malformed transport line must be rejected (nonzero exit or an explicit protocol/hex error)",
+   "status": "PASS",
+   "detail": "rejected"
+  },
+  {
+   "id": "R3.hex.control",
+   "rfc_ref": "\u00a75",
+   "expectation": "control: a well-formed line must still work",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "R3.empty-op",
+   "rfc_ref": "\u00a75",
+   "expectation": "an EMPTY operation is valid hex (zero bytes) and must yield the defined result bad_op, not a transport failure and not an arithmetic result",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "R3.hex.uppercase",
+   "rfc_ref": "\u00a75",
+   "expectation": "OBSERVATION ONLY: uppercase hex digits; RFC 0005 does not say. AXIOM must document its choice.",
+   "status": "INFO",
+   "detail": "uppercase hex -> rc=0 out='ok\\t42'"
+  },
+  {
+   "id": "R4.batch",
+   "rfc_ref": "\u00a75 consistencia entre interfaces",
+   "expectation": "a malformed line in the middle must never be silently skipped nor produce an arithmetic result: nonzero exit, or one explicit error line keeping alignment",
+   "status": "PASS",
+   "detail": "rc=2"
+  },
+  {
+   "id": "R5.commutative.add",
+   "rfc_ref": "\u00a72 normalizaci\u00f3n conmutativa",
+   "expectation": "normalized_hash(add a b) == normalized_hash(add b a)",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.commutative.mul",
+   "rfc_ref": "\u00a72",
+   "expectation": "normalized_hash(mul a b) == normalized_hash(mul b a)",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.noncommutative.sub",
+   "rfc_ref": "\u00a72 'solo cuando preserve valores'",
+   "expectation": "normalized_hash(sub a b) != normalized_hash(sub b a): sub is NOT commutative (a-b != b-a)",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.noncommutative.div",
+   "rfc_ref": "\u00a72",
+   "expectation": "normalized_hash(div a b) != normalized_hash(div b a)",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.structural.is-structural",
+   "rfc_ref": "\u00a72 structural_hash",
+   "expectation": "structural_hash(add a b) != structural_hash(add b a): structural identity must not normalise",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.ops-distinct",
+   "rfc_ref": "\u00a72",
+   "expectation": "add, sub, mul, div over (a, b) have four pairwise-distinct normalized hashes",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.operands-distinct",
+   "rfc_ref": "\u00a72",
+   "expectation": "add a a and add a b are different programs and must have different normalized hashes",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.deterministic",
+   "rfc_ref": "\u00a72",
+   "expectation": "hashes are identical across 20 runs",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.whitespace",
+   "rfc_ref": "\u00a72 / \u00a76 proyecci\u00f3n determinista",
+   "expectation": "CRLF, tabs and runs of spaces between tokens give the same structural_hash",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.nbsp",
+   "rfc_ref": "\u00a76 'proyecci\u00f3n textual determinista'",
+   "expectation": "U+00A0 between tokens: either rejected, or accepted with the SAME structural_hash (never accepted with a different identity)",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R5.name-observe",
+   "rfc_ref": "\u00a72 'nombres puramente internos'",
+   "expectation": "OBSERVATION ONLY: effect of the unit name on each hash. AXIOM must document which names are public interface.",
+   "status": "SKIP",
+   "detail": "graph output has no structural_hash/normalized_hash (NOHASH); interface for RFC 0005 \u00a72 not found"
+  },
+  {
+   "id": "R6.reserved-words",
+   "rfc_ref": "\u00a75 identificadores",
+   "expectation": "reserved words (unit, end, input, output, effects, return) are not valid unit names",
+   "status": "FAIL",
+   "detail": "accepted as names: ['unit', 'end', 'input', 'output', 'effects', 'return']"
+  },
+  {
+   "id": "R6.bad-identifiers",
+   "rfc_ref": "\u00a75",
+   "expectation": "names starting with a digit, empty, with Unicode letters or punctuation are rejected",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "R6.name-length-limit",
+   "rfc_ref": "\u00a75 'l\u00edmites de recursos'",
+   "expectation": "a 10,000,000-character name is rejected (finite documented limit) in under 20 s",
+   "status": "FAIL",
+   "detail": "ok in 0.1s"
+  },
+  {
+   "id": "R6.huge-input-literal",
+   "rfc_ref": "\u00a75",
+   "expectation": "a 1,000,000-digit literal is rejected as out_of_range or bad_literal in under 20 s, without crashing",
+   "status": "PASS",
+   "detail": "['err\\tout_of_range'] in 0.0s"
+  },
+  {
+   "id": "R7.killers-156",
+   "rfc_ref": "\u00a75 'adoptaremos los 156 casos'",
+   "expectation": "all 156 permanent counterexample cases agree with the spec",
+   "status": "PASS",
+   "detail": "0 of 156 mismatches"
+  },
+  {
+   "id": "R7.tesela-31092",
+   "rfc_ref": "\u00a77",
+   "expectation": "all 31,092 Tesela cases (incl. literals, error priority) agree with the spec; byte-identical results",
+   "status": "PASS",
+   "detail": "0 of 31092 mismatches"
+  },
+  {
+   "id": "R7.axs-vs-spec",
+   "rfc_ref": "\u00a77 (needs --full)",
+   "expectation": "the graph evaluator agrees with the spec for 4 ops x 4 operand patterns x 22^2 boundary pairs (7,744 runs)",
+   "status": "PASS",
+   "detail": "0 of 7744 mismatches"
+  },
+  {
+   "id": "R8.print-roundtrip",
+   "rfc_ref": "\u00a76 parse(print(x)) == x",
+   "expectation": "for each example: graph(print(x)) == graph(x) and print(print-source) == print-source (idempotent)",
+   "status": "SKIP",
+   "detail": "no --print-cmd given; RFC 0005 \u00a76 commits AXIOM to a deterministic textual projection"
+  }
+ ]
+}

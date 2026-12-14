@@ -1,0 +1,68 @@
+{
+  "cert_id": "sha256:a157821cbd2dd4f1b237c55325a6c01b0abac2589f24eac021a8c889f03f96f8",
+  "cert_id_matches_content": true,
+  "verifier_note": "verifier recomputes claims from referenced files; it shares code with the evidence builder (not an independent verifier)",
+  "items": [
+    {
+      "id": "X1",
+      "property": "arith.agree:tesela~axiom_m4@tesela-cases",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X2",
+      "property": "arith.agree:tesela~axiom_m4@axiom-cases",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X3",
+      "property": "arith.agree:tesela~axiom_linux@tesela-cases",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X4",
+      "property": "arith.agree:tesela~axiom_linux@axiom-cases",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X5",
+      "property": "arith.agree:tesela~axiom_linux@mutation-corpus",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X6",
+      "property": "arith.agree:axiom_linux~axiom_m4@tesela-cases",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X7",
+      "property": "arith.agree:axiom_linux~axiom_m4@axiom-cases",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X8",
+      "property": "arith.agree:tesela_linux~tesela_m4@axiom-cases",
+      "result": "checked",
+      "state": "current"
+    },
+    {
+      "id": "X9",
+      "property": "arith.agree:tesela_m4~axiom_m4@axiom-cases",
+      "result": "checked",
+      "state": "current"
+    }
+  ],
+  "all_current": true,
+  "pending_obligations": [
+    "AXIOM-side certificate for the same inputs, produced on Apple M4 and bound to AXIOM's own artifact hash",
+    "entry-point consistency: legacy CLI accepts '+1', '007', '-0' that wire/run reject (see crosscheck/axs-probe-report.json, B1)",
+    "formal proof of representability checks",
+    "approval by external release authority"
+  ]
+}

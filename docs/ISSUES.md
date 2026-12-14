@@ -28,3 +28,15 @@ o enmendarse por la Specification Authority. Si AXIOM eligió otra cosa, esa dis
 7. **Firmas y dependencias (`deps`) están definidas en el RFC pero no implementadas** en `tcore`.
 8. **El generador no emite `bad_op`.** Ese código solo se cubre en la tabla manual de `core_test.go`, no en el banco diferencial.
 9. **`div` solo tiene 3 casos de desbordamiento** en el corpus (`MIN / -1` es el único posible); cualquier defecto específico de ese caso depende de que el estrato `B` siga incluyendo `MIN` y `-1`.
+
+## Incidencias abiertas por el cross-check 001 (ver docs/CROSSCHECK-001.md)
+
+| ID | Hallazgo | Estado |
+|---|---|---|
+| I-010 | La CLI heredada de AXIOM acepta `+1`, `007`, `-0`; `wire` y `run` los rechazan. Dos gramáticas en el mismo binario. | Abierta, alta |
+| I-011 | Vocabularios de error distintos según el punto de entrada (`OVERFLOW` frente a `overflow`). | Abierta |
+| I-012 | El acuerdo en literales se debe a que AXIOM adoptó las elecciones I-001..I-005 y PR-1 de Tesela. No cuenta como evidencia independiente. | Registrada |
+| I-013 | El banco de AXIOM no contiene literales inválidos ni prioridad de errores: no detecta M09, M10 ni M12. | Abierta |
+| I-014 | AXS preview: el nombre de unidad entra en el grafo canónico; el JSON canónico no es `axc/1`; hay dos canónicos. | Abierta |
+| I-015 | El hex de `wire` admite `+` inicial (dos codificaciones por byte). | Abierta, baja |
+| I-016 | `axc/1` 1.0 delegaba el escape de cadenas en el codificador de Go (U+FFFD silencioso, U+2028/9 escapados). | Corregida en 1.1 (ver AXC1-SPEC §9) |

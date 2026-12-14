@@ -1,0 +1,164 @@
+{
+ "probes": [
+  {
+   "id": "A1",
+   "title": "alpha-equivalent units (only the unit NAME differs) -> same canonical graph?",
+   "observed": {
+    "same": false
+   },
+   "expected_by_principle": "same semantic graph/hash (names are metadata, RFC 0001 cond.1; AXIOM AGENTS.md §3)",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "A2",
+   "title": "checked.add a b vs checked.add b a (commutative, same Result semantics)",
+   "observed": {
+    "same": false
+   },
+   "expected_by_principle": "decision needed: normalise commutative operands, or call the hash structural not semantic",
+   "verdict": "OPEN"
+  },
+  {
+   "id": "A3",
+   "title": "tokens separated by U+00A0 (NBSP) instead of ASCII space",
+   "observed": {
+    "result": "{\"schema\":\"axs-preview-1\",\"unit\":\"addition\",\"inputs\":[\"I64\","
+   },
+   "expected_by_principle": "text projection should be unique; non-canonical text should be rejected or normalised explicitly",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "A4",
+   "title": "'effects { }' (space inside braces) vs 'effects {}'",
+   "observed": {
+    "result": "REJECT:AXS_SYNTAX"
+   },
+   "expected_by_principle": "tolerance should be uniform: either any whitespace or none",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "A5",
+   "title": "CRLF + tabs between tokens",
+   "observed": {
+    "result": "{\"schema\":\"axs-preview-1\",\"unit\":\"additi"
+   },
+   "expected_by_principle": "same graph as canonical text (whitespace-insensitive)",
+   "verdict": "PASS"
+  },
+  {
+   "id": "A6",
+   "title": "UTF-8 BOM before 'unit'",
+   "observed": {
+    "result": "REJECT:AXS_SYNTAX"
+   },
+   "expected_by_principle": "reject or strip explicitly and document",
+   "verdict": "OPEN"
+  },
+  {
+   "id": "A7",
+   "title": "reserved words as unit name ('end', 'return')",
+   "observed": {
+    "end": "{\"schema\":\"axs-preview-1\",\"uni",
+    "return": "{\"schema\":\"axs-preview-1\",\"uni"
+   },
+   "expected_by_principle": "reserved words must be rejected before the grammar grows",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "A8",
+   "title": "1,000,000-char unit name",
+   "observed": {
+    "accepted": true,
+    "seconds": 0.01
+   },
+   "expected_by_principle": "bounded identifier length (resource limits are part of a safety story)",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "A9",
+   "title": "canonical JSON key order vs axc/1 (bytewise-sorted keys)",
+   "observed": {
+    "keys": [
+     "schema",
+     "unit",
+     "inputs",
+     "nodes",
+     "effects"
+    ],
+    "sorted": false
+   },
+   "expected_by_principle": "one canonical encoding for the whole project: adopt axc/1 or define and version another",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "A10",
+   "title": "unit names with Unicode letters",
+   "observed": {
+    "result": "REJECT:AXS_SYNTAX"
+   },
+   "expected_by_principle": "reject (ASCII identifiers per spec)",
+   "verdict": "PASS"
+  },
+  {
+   "id": "A11",
+   "title": "trailing second unit after 'end'",
+   "observed": {
+    "result": "REJECT:AXS_SYNTAX"
+   },
+   "expected_by_principle": "reject or define multi-unit files",
+   "verdict": "PASS"
+  },
+  {
+   "id": "B1",
+   "title": "same literal through the three entry points (CLI / wire / run)",
+   "observed": {
+    "cli": {
+     "+1": "{\"ok\":\"2\"}",
+     "007": "{\"ok\":\"8\"}",
+     "-0": "{\"ok\":\"1\"}",
+     "1_0": "Invalid I64 input",
+     "0x10": "Invalid I64 input",
+     "٣": "Invalid I64 input"
+    },
+    "wire": {
+     "+1": "err\tbad_literal",
+     "007": "err\tbad_literal",
+     "-0": "err\tbad_literal",
+     "1_0": "err\tbad_literal",
+     "0x10": "err\tbad_literal",
+     "٣": "err\tbad_literal"
+    },
+    "run": {
+     "+1": "bad_literal",
+     "007": "bad_literal",
+     "-0": "bad_literal",
+     "1_0": "bad_literal",
+     "0x10": "bad_literal",
+     "٣": "bad_literal"
+    }
+   },
+   "expected_by_principle": "one literal grammar for every entry point",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "C1",
+   "title": "hex field '+1' vs '01' (Rust from_str_radix accepts a leading '+')",
+   "observed": {
+    "plus": "err\tbad_literal",
+    "plain": "err\tbad_literal"
+   },
+   "expected_by_principle": "exactly one encoding per byte string (no malleability at a trust boundary)",
+   "verdict": "FAIL"
+  }
+ ],
+ "differential_axs_vs_spec": {
+  "runs": 7744,
+  "divergences": 0,
+  "first": []
+ },
+ "summary": {
+  "PASS": 3,
+  "FAIL": 8,
+  "OPEN": 2
+ }
+}

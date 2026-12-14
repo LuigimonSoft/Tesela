@@ -1,0 +1,111 @@
+{
+ "cases": {
+  "cases_tesela": "results/cases.jsonl",
+  "cases_axiom": "crosscheck/data/axiom-cases.jsonl",
+  "cases_corpus": "regression/mutation-killers.cases.jsonl"
+ },
+ "results": {
+  "tesela_on_tesela": "results/spec.jsonl",
+  "tesela_on_axiom": "crosscheck/data/tesela_spec_on_axiom.jsonl",
+  "tesela_on_corpus": "regression/mutation-killers.expected.jsonl",
+  "axiom_linux_on_tesela": "crosscheck/data/axiom_rust_on_tesela.jsonl",
+  "axiom_linux_on_axiom": "crosscheck/data/axiom_rust_on_axiom.jsonl",
+  "axiom_linux_on_corpus": "crosscheck/data/axiom_rust_on_killers.jsonl",
+  "axiom_m4_on_tesela": "crosscheck/data/m4/axiom-results.jsonl",
+  "axiom_m4_on_axiom": "crosscheck/data/m4/axiom-own-results.jsonl",
+  "tesela_m4_on_axiom": "crosscheck/data/m4/tesela-on-axiom.jsonl"
+ },
+ "pairs": [
+  {
+   "id": "X1",
+   "property": "arith.agree:tesela~axiom_m4@tesela-cases",
+   "cases": "cases_tesela",
+   "left": "tesela_on_tesela",
+   "right": "axiom_m4_on_tesela",
+   "scope": "31,092 Tesela cases",
+   "provenance": "file supplied by the operator, declared as produced on Apple M4 (native, NOT attested); AXIOM commit/binary not recorded"
+  },
+  {
+   "id": "X2",
+   "property": "arith.agree:tesela~axiom_m4@axiom-cases",
+   "cases": "cases_axiom",
+   "left": "tesela_on_axiom",
+   "right": "axiom_m4_on_axiom",
+   "scope": "40,324 AXIOM cases (valid I64 operands only; no literal cases)",
+   "provenance": "file supplied by the operator, declared as produced on Apple M4 (native, NOT attested); AXIOM commit/binary not recorded"
+  },
+  {
+   "id": "X3",
+   "property": "arith.agree:tesela~axiom_linux@tesela-cases",
+   "cases": "cases_tesela",
+   "left": "tesela_on_tesela",
+   "right": "axiom_linux_on_tesela",
+   "scope": "31,092 Tesela cases",
+   "provenance": "produced by Tesela: AXIOM commit f4b8c14 built with rustc 1.85.1, linux/amd64 virtual machine"
+  },
+  {
+   "id": "X4",
+   "property": "arith.agree:tesela~axiom_linux@axiom-cases",
+   "cases": "cases_axiom",
+   "left": "tesela_on_axiom",
+   "right": "axiom_linux_on_axiom",
+   "scope": "40,324 AXIOM cases",
+   "provenance": "produced by Tesela: AXIOM commit f4b8c14 built with rustc 1.85.1, linux/amd64 virtual machine"
+  },
+  {
+   "id": "X5",
+   "property": "arith.agree:tesela~axiom_linux@mutation-corpus",
+   "cases": "cases_corpus",
+   "left": "tesela_on_corpus",
+   "right": "axiom_linux_on_corpus",
+   "scope": "156 permanent counterexample cases that kill all 13 Tesela mutants",
+   "provenance": "produced by Tesela: AXIOM commit f4b8c14 built with rustc 1.85.1, linux/amd64 virtual machine. No M4 file exists for this corpus yet"
+  },
+  {
+   "id": "X6",
+   "property": "arith.agree:axiom_linux~axiom_m4@tesela-cases",
+   "cases": "cases_tesela",
+   "left": "axiom_linux_on_tesela",
+   "right": "axiom_m4_on_tesela",
+   "scope": "same Rust implementation, two declared platforms (linux/amd64 VM vs Apple M4), Tesela cases",
+   "provenance": "left produced by Tesela; right supplied by the operator (declared M4, not attested)"
+  },
+  {
+   "id": "X7",
+   "property": "arith.agree:axiom_linux~axiom_m4@axiom-cases",
+   "cases": "cases_axiom",
+   "left": "axiom_linux_on_axiom",
+   "right": "axiom_m4_on_axiom",
+   "scope": "same Rust implementation, two declared platforms, AXIOM cases",
+   "provenance": "left produced by Tesela; right supplied by the operator (declared M4, not attested)"
+  },
+  {
+   "id": "X8",
+   "property": "arith.agree:tesela_linux~tesela_m4@axiom-cases",
+   "cases": "cases_axiom",
+   "left": "tesela_on_axiom",
+   "right": "tesela_m4_on_axiom",
+   "scope": "same Tesela implementation, two declared platforms (linux/amd64 VM vs Apple M4), AXIOM cases",
+   "provenance": "left produced by Tesela in Linux; right: file supplied by the operator, declared as produced on Apple M4 with Tesela (NOT attested); engine and binary hash not recorded"
+  },
+  {
+   "id": "X9",
+   "property": "arith.agree:tesela_m4~axiom_m4@axiom-cases",
+   "cases": "cases_axiom",
+   "left": "tesela_m4_on_axiom",
+   "right": "axiom_m4_on_axiom",
+   "scope": "Tesela vs AXIOM, both files declared from the same Apple M4",
+   "provenance": "both files supplied by the operator, declared M4 (NOT attested)"
+  }
+ ],
+ "implementer": {
+  "id": "axiom-core",
+  "language": "rust",
+  "version": "0.2.0",
+  "repo": "https://github.com/LuigimonSoft/axiom",
+  "commit": "f4b8c14d8acaa430c28ba98d90d00a79869c1b23",
+  "cargo_lock": "crosscheck/data/axiom-Cargo.lock",
+  "toolchain": "linux files: rustc 1.85.1 (apt), cargo build --release --locked; M4 files: toolchain not reported",
+  "binary_sha256_as_built_here": "sha256:202cd7d0bd2dc9f2 (prefix only; Linux build; M4 binary hash not reported)"
+ }
+}

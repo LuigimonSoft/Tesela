@@ -3,9 +3,11 @@ package main
 
 import (
 	"bufio"
+	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"sort"
 	"strconv"
@@ -35,8 +37,11 @@ func usage() {
   gen          -seed N -n N [-out f]                  generate cases (JSONL), deterministic
   eval         -engine NAME [-in f] [-out f]          evaluate cases with an engine (spec, machine, M01..M13)
   diff         -cases f -left f -right f [-ln -rn -out cx.jsonl -max-cx N]   exit 1 on any divergence
+  killers      -cases f [-per N] -out prefix           permanent counterexample corpus from the mutation matrix
   mutate       -cases f [-out matrix.json]            detection matrix of the test bank
   evidence     -root dir -cases rel -spec rel -machine rel [-oracle rel] -seed S -n N -env-kind K -out f
+  canon        [-in f|-] [-hash domain]               axc/1 strict decode + canonical bytes (or hash); exit 1 on reject
+  cross-evidence -root dir -config cfg.json -env-kind K -out f   certificate for a cross-implementation check
   verify-cert  -root dir cert.json                    compute validity; exit 1 unless all evidence is current
   patch-check  a.json b.json                          classify a pair of structural patches
   engines                                             list engines
@@ -160,6 +165,33 @@ func main() {
 		if surv > 0 {
 			os.Exit(3)
 		}
+	case "killers":
+		fs := flag.NewFlagSet(cmd, flag.ExitOnError)
+		cf := fs.String("cases", "", "cases file")
+		per := fs.Int("per", 5, "killing cases kept per (mutant, stratum)")
+		prefix := fs.String("out", "", "output prefix, writes <p>.cases.jsonl <p>.expected.jsonl <p>.index.json")
+		fs.Parse(args)
+		cases, err := core.ReadCases(*cf)
+		must(err)
+		ks := core.Killers(cases, *per)
+		cfh, cw := createOut(*prefix + ".cases.jsonl")
+		efh, ew := createOut(*prefix + ".expected.jsonl")
+		ce, ee := json.NewEncoder(cw), json.NewEncoder(ew)
+		ce.SetEscapeHTML(false)
+		ee.SetEscapeHTML(false)
+		index := []any{}
+		for _, k := range ks {
+			r := core.EvalCase(core.Spec, k.Case)
+			must(ce.Encode(k.Case))
+			must(ee.Encode(core.Line{ID: k.Case.ID, Ok: r.Ok, Err: r.Err}))
+			index = append(index, map[string]any{"id": k.Case.ID, "kills": k.Kills})
+		}
+		must(cw.Flush())
+		must(ew.Flush())
+		must(cfh.Close())
+		must(efh.Close())
+		must(cert.WriteJSON(*prefix+".index.json", index))
+		fmt.Printf("%d permanent counterexample cases\n", len(ks))
 	case "evidence":
 		fs := flag.NewFlagSet(cmd, flag.ExitOnError)
 		root := fs.String("root", ".", "project root")
@@ -177,6 +209,65 @@ func main() {
 			res["oracle_py"] = *orc
 		}
 		b, err := cert.BuildEvidence(cert.BuildOpts{Root: *root, Cases: *cases, Seed: *seed, EnvKind: *kind, N: *n, Results: res})
+		must(err)
+		must(cert.WriteJSON(*out, b))
+		fmt.Println("wrote", *out, "id", b["id"])
+	case "canon":
+		fs := flag.NewFlagSet(cmd, flag.ExitOnError)
+		in := fs.String("in", "-", "JSON file, or - for stdin")
+		dom := fs.String("hash", "", "if set, print H(domain, canonical bytes) instead of the bytes")
+		fs.Parse(args)
+		var raw []byte
+		var err error
+		if *in == "-" {
+			raw, err = io.ReadAll(os.Stdin)
+		} else {
+			raw, err = os.ReadFile(*in)
+		}
+		must(err)
+		out, err := cert.CanonicalJSON(raw)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "REJECT", cert.RejectReason(err), err)
+			os.Exit(1)
+		}
+		if *dom != "" {
+			fmt.Println(cert.Hash(*dom, out))
+		} else {
+			os.Stdout.Write(out)
+		}
+	case "canon-batch": // one hex-encoded JSON text per line -> "ok <hex>" or "reject <reason>"; used by spec/diff_fuzz.py
+		sc := bufio.NewScanner(os.Stdin)
+		sc.Buffer(make([]byte, 1<<20), 1<<26)
+		w := bufio.NewWriter(os.Stdout)
+		for sc.Scan() {
+			raw, err := hex.DecodeString(sc.Text())
+			if err != nil {
+				die(2, "bad hex line")
+			}
+			out, err := cert.CanonicalJSON(raw)
+			if err != nil {
+				fmt.Fprintln(w, "reject", cert.RejectReason(err))
+			} else {
+				fmt.Fprintln(w, "ok", hex.EncodeToString(out))
+			}
+		}
+		must(w.Flush())
+	case "cross-evidence":
+		fs := flag.NewFlagSet(cmd, flag.ExitOnError)
+		root := fs.String("root", ".", "project root")
+		cfg := fs.String("config", "", "JSON file: {cases:{role:path}, results:{role:path}, pairs:[{id,property,cases,left,right,scope}], implementer:{...}}")
+		kind := fs.String("env-kind", "unknown", "declared execution kind")
+		out := fs.String("out", "", "output")
+		fs.Parse(args)
+		raw, err := os.ReadFile(*cfg)
+		must(err)
+		var c struct {
+			Cases, Results map[string]string
+			Pairs          []cert.CrossPair
+			Implementer    map[string]any
+		}
+		must(json.Unmarshal(raw, &c))
+		b, err := cert.BuildCross(cert.CrossOpts{Root: *root, EnvKind: *kind, Implementer: c.Implementer, Cases: c.Cases, Results: c.Results, Pairs: c.Pairs})
 		must(err)
 		must(cert.WriteJSON(*out, b))
 		fmt.Println("wrote", *out, "id", b["id"])

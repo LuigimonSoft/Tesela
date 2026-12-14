@@ -1,0 +1,27 @@
+{
+  "cases": {
+    "cases_tesela": "results/cases.jsonl",
+    "cases_axiom": "crosscheck/data/axiom-cases.jsonl",
+    "cases_corpus": "regression/mutation-killers.cases.jsonl"
+  },
+  "results": {
+    "tesela_on_tesela": "results/spec.jsonl",
+    "axiom_on_tesela": "crosscheck/data/axiom_rust_on_tesela.jsonl",
+    "tesela_on_axiom": "crosscheck/data/tesela_spec_on_axiom.jsonl",
+    "axiom_on_axiom": "crosscheck/data/axiom_rust_on_axiom.jsonl",
+    "tesela_on_corpus": "regression/mutation-killers.expected.jsonl",
+    "axiom_on_corpus": "crosscheck/data/axiom_rust_on_killers.jsonl"
+  },
+  "pairs": [
+    {"id":"X1","property":"arith.agree:tesela~axiom@tesela-cases","cases":"cases_tesela","left":"tesela_on_tesela","right":"axiom_on_tesela","scope":"31,092 Tesela cases (stratified, incl. literals and error priority)"},
+    {"id":"X2","property":"arith.agree:tesela~axiom@axiom-cases","cases":"cases_axiom","left":"tesela_on_axiom","right":"axiom_on_axiom","scope":"40,324 AXIOM cases (valid I64 operands only; no literal cases)"},
+    {"id":"X3","property":"arith.agree:tesela~axiom@mutation-corpus","cases":"cases_corpus","left":"tesela_on_corpus","right":"axiom_on_corpus","scope":"156 permanent counterexample cases that kill all 13 Tesela mutants"}
+  ],
+  "implementer": {
+    "id": "axiom-core", "language": "rust", "version": "0.2.0",
+    "repo": "https://github.com/LuigimonSoft/axiom", "commit": "f4b8c14d8acaa430c28ba98d90d00a79869c1b23",
+    "cargo_lock": "crosscheck/data/axiom-Cargo.lock", "toolchain": "rustc 1.85.1 (apt, Ubuntu 24.04), cargo build --release --locked",
+    "binary_sha256_as_built_here": "sha256:202cd7d0bd2dc9f2 (prefix only; build is not bit-reproducible across hosts)",
+    "built_by": "tesela, in a linux/amd64 virtual machine"
+  }
+}

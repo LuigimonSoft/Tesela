@@ -1,7 +1,6 @@
 package cert
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -40,9 +39,13 @@ func VerifyFile(certPath, root string) (Verdict, error) {
 	if err != nil {
 		return v, err
 	}
-	var c map[string]any
-	if err := json.Unmarshal(raw, &c); err != nil {
-		return v, err
+	cv, err := ParseStrict(raw)
+	if err != nil {
+		return v, fmt.Errorf("certificate rejected by axc/1 strict decoder: %w", err)
+	}
+	c, ok := cv.(map[string]any)
+	if !ok {
+		return v, fmt.Errorf("certificate is not a JSON object")
 	}
 	v.CertID = str(c, "id")
 	body := map[string]any{}
@@ -83,7 +86,7 @@ func VerifyFile(certPath, root string) (Verdict, error) {
 	subj, _ := c["subject"].(map[string]any)
 	if m, _, err := SourceManifest(root); err != nil {
 		srcReason = "cannot read sources: " + err.Error()
-	} else if m != str(subj, "source_manifest") {
+	} else if m != expectedManifest(subj) {
 		srcReason = "source manifest changed"
 	}
 
@@ -123,15 +126,20 @@ func VerifyFile(certPath, root string) (Verdict, error) {
 		switch str(e, "method") {
 		case "differential":
 			l, r := str(e, "left"), str(e, "right")
-			for _, role := range []string{"cases", l, r} {
+			cr := str(e, "cases")
+			if cr == "" {
+				cr = "cases"
+			}
+			for _, role := range []string{cr, l, r} {
 				if why, ok := inState[role]; ok {
 					bad("obsolete", why)
 				}
 			}
-			if roleOK["cases"] && roleOK[l] && roleOK[r] {
+			if roleOK[cr] && roleOK[l] && roleOK[r] {
+				cm := caseMap(root, ins, cr)
 				lm, _ := core.ReadResults(filepath.Join(root, filepath.FromSlash(pathOf(ins, l))))
 				rm, _ := core.ReadResults(filepath.Join(root, filepath.FromSlash(pathOf(ins, r))))
-				s, _ := core.CompareResults(cmap, lm, rm, l, r, 0)
+				s, _ := core.CompareResults(cm, lm, rm, l, r, 0)
 				if int64(s.Compared) != num(claim, "compared") || int64(s.Divergences) != num(claim, "divergences") {
 					bad("invalid", fmt.Sprintf("recomputed compared=%d divergences=%d differs from claim", s.Compared, s.Divergences))
 				}
@@ -154,6 +162,13 @@ func VerifyFile(certPath, root string) (Verdict, error) {
 				}
 			}
 		}
+		switch str(e, "method") {
+		case "differential", "mutation", "none", "":
+		default:
+			if r := it.Result; r == "proved" || r == "checked" || r == "refuted" {
+				bad("unverified", fmt.Sprintf("method %q is not recomputable by this verifier: claim carried, not checked", str(e, "method")))
+			}
+		}
 		if it.State != "current" {
 			v.AllOK = false
 		}
@@ -167,6 +182,15 @@ func VerifyFile(certPath, root string) (Verdict, error) {
 	return v, nil
 }
 
+func caseMap(root string, ins []any, role string) map[int64]core.Case {
+	cs, _ := core.ReadCases(filepath.Join(root, filepath.FromSlash(pathOf(ins, role))))
+	m := make(map[int64]core.Case, len(cs))
+	for _, c := range cs {
+		m[c.ID] = c
+	}
+	return m
+}
+
 func pathOf(ins []any, role string) string {
 	for _, x := range ins {
 		in := x.(map[string]any)
@@ -178,6 +202,26 @@ func pathOf(ins []any, role string) string {
 }
 
 func num(m map[string]any, k string) int64 {
-	f, _ := m[k].(float64)
-	return int64(f)
+	switch n := m[k].(type) {
+	case int64:
+		return n
+	case float64:
+		return int64(n)
+	}
+	return -1
+}
+
+// expectedManifest finds the source manifest the certificate binds: either subject.source_manifest
+// (host-impl) or the entry of subject.implementations[] that describes THIS repository (cross-check).
+func expectedManifest(subj map[string]any) string {
+	if m := str(subj, "source_manifest"); m != "" {
+		return m
+	}
+	impls, _ := subj["implementations"].([]any)
+	for _, x := range impls {
+		if im, ok := x.(map[string]any); ok && str(im, "id") == "tesela-core01" {
+			return str(im, "source_manifest")
+		}
+	}
+	return ""
 }

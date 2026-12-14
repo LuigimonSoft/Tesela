@@ -121,3 +121,25 @@ func TestNoPanicOnAnyEngine(t *testing.T) {
 		}
 	}
 }
+
+func TestKillersCorpusIsSelfSufficient(t *testing.T) {
+	ks := Killers(collect(42, 300), 5)
+	if len(ks) == 0 {
+		t.Fatal("empty corpus")
+	}
+	killed := map[string]bool{}
+	for _, k := range ks {
+		want := EvalCase(Spec, k.Case)
+		if EvalCase(Machine, k.Case) != want {
+			t.Fatalf("machine disagrees with spec on corpus case %+v", k.Case)
+		}
+		for _, id := range k.Kills {
+			killed[id] = true
+		}
+	}
+	for _, m := range Mutants() {
+		if !killed[m.ID] {
+			t.Errorf("corpus does not kill %s", m.ID)
+		}
+	}
+}

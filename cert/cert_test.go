@@ -177,3 +177,50 @@ func TestPatchClassification(t *testing.T) {
 		}
 	}
 }
+
+func TestCrossCertificateDetectsTamperingOnEitherSide(t *testing.T) {
+	root := t.TempDir()
+	os.MkdirAll(filepath.Join(root, "core"), 0o755)
+	os.WriteFile(filepath.Join(root, "x.go"), []byte("package x\n"), 0o644)
+	var cases []core.Case
+	core.Generate(9, 30, func(c core.Case) { cases = append(cases, c) })
+	cf, _ := os.Create(filepath.Join(root, "c.jsonl"))
+	enc := json.NewEncoder(cf)
+	for _, c := range cases {
+		enc.Encode(c)
+	}
+	cf.Close()
+	writeLines(t, filepath.Join(root, "left.jsonl"), core.Spec, cases)
+	writeLines(t, filepath.Join(root, "right.jsonl"), core.Machine, cases)
+	b, err := BuildCross(CrossOpts{Root: root, EnvKind: "virtualized", Implementer: map[string]any{"id": "other"},
+		Cases: map[string]string{"c": "c.jsonl"}, Results: map[string]string{"l": "left.jsonl", "r": "right.jsonl"},
+		Pairs: []CrossPair{{ID: "X1", Property: "arith.agree:l~r", Cases: "c", Left: "l", Right: "r"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	cp := filepath.Join(root, "cert.json")
+	WriteJSON(cp, b)
+	if v, _ := VerifyFile(cp, root); !v.AllOK {
+		t.Fatalf("honest cross cert must be current: %+v", v)
+	}
+	for _, f := range []string{"left.jsonl", "right.jsonl"} {
+		p := filepath.Join(root, f)
+		orig, _ := os.ReadFile(p)
+		os.WriteFile(p, []byte(strings.Replace(string(orig), `"ok":"0"`, `"ok":"9"`, 1)), 0o644)
+		if v, _ := VerifyFile(cp, root); v.AllOK || states(v)["X1"] != "obsolete" {
+			t.Fatalf("tampering %s must obsolete X1: %+v", f, v)
+		}
+		os.WriteFile(p, orig, 0o644)
+	}
+	raw, _ := os.ReadFile(cp)
+	var c map[string]any
+	json.Unmarshal(raw, &c)
+	c["evidence"].([]any)[0].(map[string]any)["method"] = "oracle-says-so"
+	delete(c, "id")
+	cb, _ := Canonical(c)
+	c["id"] = Hash("cert", cb)
+	WriteJSON(cp, c)
+	if v, _ := VerifyFile(cp, root); states(v)["X1"] != "unverified" {
+		t.Fatalf("non-recomputable method must be 'unverified', got %+v", v)
+	}
+}
