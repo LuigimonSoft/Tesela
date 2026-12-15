@@ -57,12 +57,8 @@ jobs:
             regression/mutation-killers.cases.jsonl regression/mutation-killers.expected.jsonl \
             | awk '$2 != 0 { print "lines removed from " $3; bad = 1 } END { exit bad }'
 
-      - name: Reproduce the whole pipeline (tests, differential runs, mutation matrix, axc/1 vectors, fuzz)
+      - name: Reproduce the whole pipeline (tests, differential runs, mutation matrix, axc/1 vectors, fuzz, corpus validation)
         run: ENVKIND=ci bash scripts/run_all.sh
 
-      - name: Result files are byte-for-byte reproducible
-        run: |
-          git diff --exit-code -- \
-            results/cases.jsonl results/spec.jsonl results/machine.jsonl results/oracle.jsonl results/SHA256SUMS \
-            results/mutation-matrix.json results/counterexamples-M06.jsonl \
-            regression/mutation-killers.cases.jsonl regression/mutation-killers.expected.jsonl
+      - name: Reference artefacts are tracked and byte-for-byte reproducible
+        run: bash scripts/check_reproducible.sh

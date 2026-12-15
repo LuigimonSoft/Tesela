@@ -42,3 +42,4 @@ __pycache__/
 crosscheck/run-*/
 results/evidence-*-ci.json
 results/verdict-*-ci.json
+results/candidates/
