@@ -1,0 +1,10 @@
+# Contracts, normative text, frozen artefacts and CI: the founder reviews every change.
+# NOTE: while pull requests are opened with the founder's own account, GitHub cannot require
+# a *different* approver, so this file requests review and documents ownership; it does not by itself block merging.
+/docs/AXC1-SPEC.md   @LuigimonSoft
+/docs/RFC-0002.md    @LuigimonSoft
+/spec/               @LuigimonSoft
+/schema/             @LuigimonSoft
+/battery/            @LuigimonSoft
+/regression/         @LuigimonSoft
+/.github/            @LuigimonSoft

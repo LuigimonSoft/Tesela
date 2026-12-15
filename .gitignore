@@ -35,3 +35,10 @@ go.work.sum
 
 *._*
 bin/
+
+# Python bytecode, macOS metadata, per-run folders and CI-generated certificates
+__pycache__/
+.DS_Store
+crosscheck/run-*/
+results/evidence-*-ci.json
+results/verdict-*-ci.json

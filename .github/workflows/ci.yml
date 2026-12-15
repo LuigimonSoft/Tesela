@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      # Actions are pinned by commit SHA, not by mutable tag.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: "1.22"
+          cache: false
+      - uses: actions/setup-python@8d9ed9ac5c53483de85588cdf95a591a75ab9f55 # v5.5.0
+        with:
+          python-version: "3.12"
+
+      - name: No OS metadata files are versioned
+        run: |
+          if git ls-files | grep -E '(^|/)(\._|\.DS_Store)'; then
+            echo "::error::macOS metadata files (._*, .DS_Store) must not be committed"
+            exit 1
+          fi
+
+      - name: Frozen adversarial battery is untouched
+        run: |
+          set -euo pipefail
+          sha256sum -c battery/FROZEN.sha256
+          if ! git rev-parse -q --verify refs/tags/battery-frozen-v1 >/dev/null; then
+            echo "::error::tag battery-frozen-v1 does not exist. AXIOM was told the battery is frozen at that tag; create it on the commit that introduced the battery (see PR description)."
+            exit 1
+          fi
+          git diff --exit-code refs/tags/battery-frozen-v1 -- \
+            battery/axiom_021_adversarial.py battery/EXPECTATIONS.md battery/FROZEN.sha256
+
+      - name: Permanent counterexample corpus is append-only
+        if: github.event_name == 'pull_request'
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          git diff --numstat "$base" HEAD -- \
+            regression/mutation-killers.cases.jsonl regression/mutation-killers.expected.jsonl \
+            | awk '$2 != 0 { print "lines removed from " $3; bad = 1 } END { exit bad }'
+
+      - name: Reproduce the whole pipeline (tests, differential runs, mutation matrix, axc/1 vectors, fuzz)
+        run: ENVKIND=ci bash scripts/run_all.sh
+
+      - name: Result files are byte-for-byte reproducible
+        run: |
+          git diff --exit-code -- \
+            results/cases.jsonl results/spec.jsonl results/machine.jsonl results/oracle.jsonl results/SHA256SUMS \
+            results/mutation-matrix.json results/counterexamples-M06.jsonl \
+            regression/mutation-killers.cases.jsonl regression/mutation-killers.expected.jsonl
