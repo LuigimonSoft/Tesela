@@ -26,9 +26,11 @@ cmp results/spec.jsonl results/machine.jsonl && cmp results/spec.jsonl results/o
 echo "== mutation detection matrix"
 $T mutate -cases results/cases.jsonl -out results/mutation-matrix.json
 
-echo "== permanent counterexample corpus (kept forever; any implementation can be run against it)"
-mkdir -p regression
-$T killers -cases results/cases.jsonl -per 5 -out regression/mutation-killers
+echo "== candidate counterexample corpus (regenerated from this run's cases into results/candidates/)"
+echo "   The COMMITTED regression/ corpus is authoritative and append-only: it is validated, never overwritten."
+mkdir -p regression results/candidates
+$T killers -cases results/cases.jsonl -per 5 -out results/candidates/mutation-killers
+bash scripts/check_corpus.sh
 
 echo "== reproducible counterexamples (demonstration: mutant M06 vs spec)"
 $T eval -engine M06 -in results/cases.jsonl -out results/mutant-M06.jsonl
