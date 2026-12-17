@@ -59,7 +59,13 @@ func SourceManifest(root string) (string, []string, error) {
 			return nil
 		}
 		if strings.HasSuffix(rel, ".go") || strings.HasSuffix(rel, ".py") || rel == "go.mod" {
-			files = append(files, rel)
+			// AppleDouble files ("._name") are macOS resource-fork metadata created when files are copied to some
+			// file systems; they are not source (Go's toolchain ignores any file starting with '.' or '_'). Counting
+			// them made an Apple M4 certificate differ from a Linux one although all 24 real source files were
+			// byte-identical (ISSUES I-017). Files starting with a plain '_' are still counted: that is conservative.
+			if !strings.HasPrefix(filepath.Base(rel), "._") {
+				files = append(files, rel)
+			}
 		}
 		return nil
 	})
