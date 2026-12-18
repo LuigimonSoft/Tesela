@@ -211,10 +211,10 @@
     "hypervisor": null,
     "kind": "virtualized",
     "kind_attested": false,
-    "os": "Linux 6.18.44-fc-v1607"
+    "os": "Linux 6.18.44-fc-v2771"
   },
   "hash_alg": "sha256",
-  "id": "axc1-sha256:77593d3393649c71214121b64ec2a8d74e61f5430d9390d0417ebc01a63998e8",
+  "id": "axc1-sha256:74d752a202fad373265938b1a58b136b18607fba2b86b3139a933e3e01ef42d6",
   "inputs": [
     {
       "count": 40324,
@@ -321,7 +321,7 @@
             "path": "cert/axc1_test.go"
           },
           {
-            "hash": "axc1-sha256:ef2750826e842f641fe6d0b7edbeb9ee57631277163d3276ebf385c83a3e09b3",
+            "hash": "axc1-sha256:b78bec2b9c809aed411e9799e45661338c454ff7349e97b2bd04ef8fdb6dfeb4",
             "path": "cert/canon.go"
           },
           {
@@ -335,6 +335,10 @@
           {
             "hash": "axc1-sha256:a9d13ae3da5d2ea8b538315854738262b05dce7cccd711a58eeccd3c1b205c36",
             "path": "cert/evidence.go"
+          },
+          {
+            "hash": "axc1-sha256:ec29846588f726124611516ded2daf645980af22f678eefcbdb15e1ea4f8174f",
+            "path": "cert/manifest_test.go"
           },
           {
             "hash": "axc1-sha256:fd661481bbbd6a7609d5bb64bde8144d10effd7b86bef8193f5f36ada26c5d27",
@@ -405,7 +409,7 @@
             "path": "spec/make_vectors.py"
           }
         ],
-        "source_manifest": "axc1-sha256:9117c3249c9d3555eafcac63356091de86f5a5e9143557f2c9b6449d37cbe007"
+        "source_manifest": "axc1-sha256:9338021b15da6a4282c3a40ebca21e305c2317d9b3dc484fc5d90e16765f7a26"
       },
       {
         "binary_sha256_as_built_here": "sha256:202cd7d0bd2dc9f2 (prefix only; Linux build; M4 binary hash not reported)",

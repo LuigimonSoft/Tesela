@@ -134,7 +134,7 @@
     "hypervisor": null,
     "kind": "virtualized",
     "kind_attested": false,
-    "os": "Linux 6.18.44-fc-v1607"
+    "os": "Linux 6.18.44-fc-v2771"
   },
   "generator": {
     "n_per_stratum": 1500,
@@ -143,7 +143,7 @@
     "source": "axc1-sha256:68e8fc38f887cdccccf55a95f3bdb54c4b96ff325dc23993342c312d4c5c7f23"
   },
   "hash_alg": "sha256",
-  "id": "axc1-sha256:b104b260e9632e9c20ccd1f6e238950c5239429cd2aeeb6d13574e6592714077",
+  "id": "axc1-sha256:bf342e595d17b5d1ee81726a510d53c1c0a27757fc0d1110778cafbf9189ab1f",
   "inputs": [
     {
       "count": 31092,
@@ -197,7 +197,7 @@
         "path": "cert/axc1_test.go"
       },
       {
-        "hash": "axc1-sha256:ef2750826e842f641fe6d0b7edbeb9ee57631277163d3276ebf385c83a3e09b3",
+        "hash": "axc1-sha256:b78bec2b9c809aed411e9799e45661338c454ff7349e97b2bd04ef8fdb6dfeb4",
         "path": "cert/canon.go"
       },
       {
@@ -211,6 +211,10 @@
       {
         "hash": "axc1-sha256:a9d13ae3da5d2ea8b538315854738262b05dce7cccd711a58eeccd3c1b205c36",
         "path": "cert/evidence.go"
+      },
+      {
+        "hash": "axc1-sha256:ec29846588f726124611516ded2daf645980af22f678eefcbdb15e1ea4f8174f",
+        "path": "cert/manifest_test.go"
       },
       {
         "hash": "axc1-sha256:fd661481bbbd6a7609d5bb64bde8144d10effd7b86bef8193f5f36ada26c5d27",
@@ -281,10 +285,10 @@
         "path": "spec/make_vectors.py"
       }
     ],
-    "source_manifest": "axc1-sha256:9117c3249c9d3555eafcac63356091de86f5a5e9143557f2c9b6449d37cbe007"
+    "source_manifest": "axc1-sha256:9338021b15da6a4282c3a40ebca21e305c2317d9b3dc484fc5d90e16765f7a26"
   },
   "toolchain": {
     "compiler": "go1.22.2 linux/amd64",
-    "verifier": "tcore@axc1-sha256:8dab13704a9264f10f82e30da90a1834ae5a27ed66b64b06aa85c83761f9a1c0"
+    "verifier": "tcore@axc1-sha256:4c473e7d573d8e95b676be9ca8d7ebd6125e13aa63a704587aa6bf7e65f1dc3a"
   }
 }
