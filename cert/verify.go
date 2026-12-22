@@ -168,6 +168,18 @@ func VerifyFile(certPath, root string) (Verdict, error) {
 				if int64(s.Compared) != num(claim, "compared") || int64(s.Divergences) != num(claim, "divergences") {
 					bad("invalid", fmt.Sprintf("recomputed compared=%d divergences=%d differs from claim", s.Compared, s.Divergences))
 				}
+				// F-01: agreement is not correctness. Replay both sides against the reference engine and compare.
+				a, b := Replay(cm, lm), Replay(cm, rm)
+				rep, hasRep := claim["replay"].(map[string]any)
+				switch {
+				case !hasRep:
+					bad("unverified", "claim carries no replay against the reference engine: agreement between two result files is not correctness")
+				case num(rep, "cases") != int64(len(cm)) || num(rep, "left_mismatches") != int64(a) || num(rep, "right_mismatches") != int64(b):
+					bad("invalid", fmt.Sprintf("recomputed replay mismatches left=%d right=%d (cases=%d) differ from the claim", a, b, len(cm)))
+				}
+				if it.Result == "checked" && (a > 0 || b > 0) {
+					bad("invalid", fmt.Sprintf("result 'checked' but %d/%d results differ from the reference replay", a, b))
+				}
 			}
 		case "mutation":
 			if why, ok := inState["cases"]; ok {

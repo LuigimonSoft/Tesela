@@ -119,14 +119,15 @@ func BuildEvidence(o BuildOpts) (map[string]any, error) {
 			return
 		}
 		s, _ := core.CompareResults(cmap, loaded[l], loaded[r], l, r, 0)
+		rep, repOK := replayClaim(cmap, loaded[l], loaded[r])
 		res := "checked"
-		if s.Divergences > 0 {
+		if s.Divergences > 0 || !repOK {
 			res = "refuted"
 		}
 		evs = append(evs, map[string]any{
 			"id": id, "property": "arith.agree:" + l + "~" + r, "level": "host-impl", "result": res,
 			"method": "differential", "scope": scope, "left": "results_" + l, "right": "results_" + r,
-			"claim": map[string]any{"compared": s.Compared, "divergences": s.Divergences},
+			"claim": map[string]any{"compared": s.Compared, "divergences": s.Divergences, "replay": rep},
 		})
 	}
 	diffEv("E1", "spec", "machine", "two independent engines in one codebase (big.Int vs int64+bits); same author")

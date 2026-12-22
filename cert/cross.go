@@ -69,14 +69,15 @@ func BuildCross(o CrossOpts) (map[string]any, error) {
 			return nil, err
 		}
 		s, _ := core.CompareResults(cm, lm, rm, p.Left, p.Right, 0)
+		rep, repOK := replayClaim(cm, lm, rm)
 		res := "checked"
-		if s.Divergences > 0 {
+		if s.Divergences > 0 || !repOK {
 			res = "refuted"
 		}
 		ev := map[string]any{
 			"id": p.ID, "property": p.Property, "level": "host-impl", "result": res, "method": "differential",
 			"scope": p.Scope, "cases": p.Cases, "left": p.Left, "right": p.Right,
-			"claim": map[string]any{"compared": s.Compared, "divergences": s.Divergences},
+			"claim": map[string]any{"compared": s.Compared, "divergences": s.Divergences, "replay": rep},
 		}
 		if p.Provenance != "" {
 			ev["provenance"] = p.Provenance
