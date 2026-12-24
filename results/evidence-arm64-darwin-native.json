@@ -24,7 +24,13 @@
     {
       "claim": {
         "compared": 31092,
-        "divergences": 0
+        "divergences": 0,
+        "replay": {
+          "cases": 31092,
+          "engine": "spec",
+          "left_mismatches": 0,
+          "right_mismatches": 0
+        }
       },
       "id": "E1",
       "left": "results_spec",
@@ -38,7 +44,13 @@
     {
       "claim": {
         "compared": 31092,
-        "divergences": 0
+        "divergences": 0,
+        "replay": {
+          "cases": 31092,
+          "engine": "spec",
+          "left_mismatches": 0,
+          "right_mismatches": 0
+        }
       },
       "id": "E2",
       "left": "results_spec",
@@ -134,7 +146,7 @@
     "hypervisor": null,
     "kind": "native",
     "kind_attested": false,
-    "os": "macOS 27.2.1"
+    "os": "macOS 27.3"
   },
   "generator": {
     "n_per_stratum": 1500,
@@ -143,7 +155,7 @@
     "source": "axc1-sha256:68e8fc38f887cdccccf55a95f3bdb54c4b96ff325dc23993342c312d4c5c7f23"
   },
   "hash_alg": "sha256",
-  "id": "axc1-sha256:5b5d376e27171adde245cc6bf8f1da6c11ca9be7e7a266397017c3ec12e82eaa",
+  "id": "axc1-sha256:cd09f43e34861fe67973a1ba188e954933b4ad2572ad6d2c6ccd1f05e66df7b2",
   "inputs": [
     {
       "count": 31092,
@@ -185,44 +197,8 @@
     "semantics": "core-0.1-arith@draft-0",
     "source_files": [
       {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "battery/._axiom_021_adversarial.py"
-      },
-      {
         "hash": "axc1-sha256:263fb49c4ebb0af184aa66333ac70ce24a1888d0d907f3c1791dc2026b245eab",
         "path": "battery/axiom_021_adversarial.py"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "cert/._axc1.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "cert/._axc1_test.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "cert/._canon.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "cert/._cert_test.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "cert/._cross.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "cert/._evidence.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "cert/._patch.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "cert/._verify.go"
       },
       {
         "hash": "axc1-sha256:11e126679d491c95509b484e8ca3cccc75bba813809ad9ce6133fe9a82798adf",
@@ -233,7 +209,7 @@
         "path": "cert/axc1_test.go"
       },
       {
-        "hash": "axc1-sha256:ef2750826e842f641fe6d0b7edbeb9ee57631277163d3276ebf385c83a3e09b3",
+        "hash": "axc1-sha256:b78bec2b9c809aed411e9799e45661338c454ff7349e97b2bd04ef8fdb6dfeb4",
         "path": "cert/canon.go"
       },
       {
@@ -241,60 +217,36 @@
         "path": "cert/cert_test.go"
       },
       {
-        "hash": "axc1-sha256:2253f155f6d52ea9356ebbb9e74f410eeefaa082a489b751685a3eb6c56ffc79",
+        "hash": "axc1-sha256:ec062b73c4f4297bd2774b28f72d41bbab014aac2fdd5fdb01ef7d7964c3d461",
         "path": "cert/cross.go"
       },
       {
-        "hash": "axc1-sha256:a9d13ae3da5d2ea8b538315854738262b05dce7cccd711a58eeccd3c1b205c36",
+        "hash": "axc1-sha256:f2710819f4e13fc791054411f8a86af36ee917cbe306f06d18fc0a94a1af87ca",
         "path": "cert/evidence.go"
+      },
+      {
+        "hash": "axc1-sha256:ec29846588f726124611516ded2daf645980af22f678eefcbdb15e1ea4f8174f",
+        "path": "cert/manifest_test.go"
       },
       {
         "hash": "axc1-sha256:fd661481bbbd6a7609d5bb64bde8144d10effd7b86bef8193f5f36ada26c5d27",
         "path": "cert/patch.go"
       },
       {
-        "hash": "axc1-sha256:8cad64145a52550a9345780de43472588cf66b4fdd668bcbbf1a0825dcdedf9a",
-        "path": "cert/verify.go"
+        "hash": "axc1-sha256:b174fe0ffdf4ab6bdc2eb7c621e64b94076c1755ed1b845146e988f3f5c7135a",
+        "path": "cert/replay.go"
       },
       {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "cmd/tcore/._main.go"
+        "hash": "axc1-sha256:f5b138f4fd53fd5f518302dbe41c1842795eb79ee88c051457cb22e75737bdd7",
+        "path": "cert/replay_test.go"
+      },
+      {
+        "hash": "axc1-sha256:45d9d4d4edd6314656ebe114e68dfb08fcab24782c47378a89c99cd1af394370",
+        "path": "cert/verify.go"
       },
       {
         "hash": "axc1-sha256:b5a2e355220786f5978974e75e2da2046a71cade1e8f23d57c40da94baadff64",
         "path": "cmd/tcore/main.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "core/._core_test.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "core/._diff.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "core/._gen.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "core/._machine.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "core/._mutants.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "core/._spec.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "core/._types.go"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "core/._wire.go"
       },
       {
         "hash": "axc1-sha256:814f2ac40f994a1010f760f8f52f220b7dc730b9ebed31f09f17e1d91101b944",
@@ -329,24 +281,12 @@
         "path": "core/wire.go"
       },
       {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "crosscheck/._axs_probe.py"
-      },
-      {
         "hash": "axc1-sha256:0c2b123f3cb80fc0eff0908ad160e648fb9e06acff647434462787d53966d850",
         "path": "crosscheck/axs_probe.py"
       },
       {
         "hash": "axc1-sha256:0001d3c269fa92a86a9191376f7dca9b67648dec6dce693896c2b75786ba7f90",
         "path": "go.mod"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "oracle/._axc1.py"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "oracle/._oracle.py"
       },
       {
         "hash": "axc1-sha256:5015400855f3a53b115ce43bc6d2f166f23c4d16ef4eaf4bfd9b46161026d1aa",
@@ -357,14 +297,6 @@
         "path": "oracle/oracle.py"
       },
       {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "spec/._diff_fuzz.py"
-      },
-      {
-        "hash": "axc1-sha256:1769cc1075189d9f3e404e08e325c4c30a509615bf6762c8599dbe61fbe45575",
-        "path": "spec/._make_vectors.py"
-      },
-      {
         "hash": "axc1-sha256:3c47741bc00bff7784a4d3cef849fe6540f98335a03ba6ef22678d0ea07fde4a",
         "path": "spec/diff_fuzz.py"
       },
@@ -373,10 +305,10 @@
         "path": "spec/make_vectors.py"
       }
     ],
-    "source_manifest": "axc1-sha256:491eb3de14cd77f510848adca7486732098d79cc3696a9a8b1b7abf3cef3fa2b"
+    "source_manifest": "axc1-sha256:72090756270950ab41bb02785641d85424ad1738075ad01ef7c4dcd943a0bcef"
   },
   "toolchain": {
     "compiler": "go1.27.5 darwin/arm64",
-    "verifier": "tcore@axc1-sha256:a931c2a242ce2237b6d47212e818f497ad34becba4b4116a874749ec2ded9f74"
+    "verifier": "tcore@axc1-sha256:aed752a373ad51301ae37c67cb2f36fd4fb4fa96406f72359dab1d5b87b243ae"
   }
 }
