@@ -3,7 +3,7 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [master, 'ci/**']
 
 permissions:
   contents: read
@@ -56,6 +56,9 @@ jobs:
           git diff --numstat "$base" HEAD -- \
             regression/mutation-killers.cases.jsonl regression/mutation-killers.expected.jsonl \
             | awk '$2 != 0 { print "lines removed from " $3; bad = 1 } END { exit bad }'
+
+      - name: Check Go tests for data races
+        run: go test -race -count=1 ./...
 
       - name: Reproduce the whole pipeline (tests, differential runs, mutation matrix, axc/1 vectors, fuzz, corpus validation)
         run: ENVKIND=ci bash scripts/run_all.sh
